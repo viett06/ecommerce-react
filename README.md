@@ -1,16 +1,52 @@
-# React + Vite
+# Aodai web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Giao diện cửa hàng áo dài, viết bằng React 19 và Vite, dùng API của backend [Aodai](https://github.com/viett06/Aodai).
 
-Currently, two official plugins are available:
+## Chạy trên máy
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**1.** Chạy backend ở `http://localhost:8089` theo README của backend.
 
-## React Compiler
+**2.** Cài thư viện và chạy web:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+```
 
-## Expanding the ESLint configuration
+```bash
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Mở `http://localhost:5173`. Backend chỉ cho phép đúng địa chỉ này gọi API (CORS), nên không đổi sang cổng khác.
+
+Backend chạy ở địa chỉ khác thì copy `.env.example` thành `.env.local` và sửa `VITE_API_BASE_URL`.
+
+## Các trang
+
+| Đường dẫn | Quyền | Nội dung |
+|---|---|---|
+| `/` | Công khai | Trang chủ, sản phẩm mới nhất |
+| `/shop` | Công khai | Tìm kiếm, lọc, sắp xếp, phân trang |
+| `/products/:id` | Công khai | Chi tiết sản phẩm |
+| `/login`, `/register`, `/forgot-password` | Công khai | Tài khoản, có bước nhập OTP |
+| `/cart` | Đăng nhập | Giỏ hàng |
+| `/checkout` | Đăng nhập | Đặt cả giỏ, hoặc mua ngay với `?productId=1&quantity=2` |
+| `/orders`, `/orders/:id` | Đăng nhập | Đơn hàng: xem trạng thái, trả tiền, hủy, đặt lại. VNPay và MoMo đưa khách về đây |
+| `/account` | Đăng nhập | Thông tin tài khoản |
+| `/admin` | Admin | Tạo danh mục, sản phẩm; cập nhật đơn; xác nhận thanh toán |
+
+## Cấu trúc
+
+```
+src
+├── apis         gọi API, phiên đăng nhập, đọc lỗi trả về
+├── components   các trang và thành phần giao diện
+│   └── hooks    hook dùng chung
+├── contexts     giỏ hàng, thông báo
+└── utils        định dạng giá, ngày; các lựa chọn của đơn hàng
+```
+
+`apis/axiosClient.js` tự gắn access token, và tự lấy token mới khi token hết hạn.
+
+## Giới hạn do backend chưa có API
+
+- **Admin xem đơn của mọi khách:** trang `/admin` phải gõ mã đơn và mã thanh toán. Khách thấy hai mã này trong trang đơn hàng.

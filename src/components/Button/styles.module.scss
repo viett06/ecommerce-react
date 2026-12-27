@@ -3,10 +3,24 @@
 
 .btn {
   @include btn(176px, 42px, $primary, 3px);
+  @include flex_box_custom(center, center, 0px);
 
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
   font-size: 14px;
   font-weight: 300;
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 
   &:hover {
     transition: background-color 300ms;
@@ -35,4 +49,8 @@
     background-color: $primary;
     color: $white;
   }
+}
+
+.fullWidth {
+  width: 100%;
 }

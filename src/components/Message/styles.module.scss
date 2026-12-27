@@ -1,0 +1,24 @@
+@import "@styles/_variables.module.scss";
+@import "@styles/_mixins.module.scss";
+
+.container {
+  padding: 60px 20px;
+  text-align: center;
+}
+.titles {
+  margin: 0;
+  font-size: 20px;
+  color: $primary;
+}
+.des {
+  max-width: 560px;
+  margin: 12px auto 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: $th_color;
+}
+.actions {
+  @include flex_box_custom(center, center, 12px);
+  flex-wrap: wrap;
+  margin-top: 24px;
+}

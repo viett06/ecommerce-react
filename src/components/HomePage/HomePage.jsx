@@ -1,44 +1,48 @@
 import Banner from "@components/Banner/Banner.jsx";
-import Header from "@components/Header/Header.jsx";
 import styles from "./styles.module.scss";
 import AdvanceHeadling from "@components/AdvanceHeadling/AdvanceHeadling.jsx";
 import Info from "@components/Info/Info.jsx";
 import HeadingListProdouct from "@components/HeadingListProduct/HaedingListProduct.jsx";
+import Message from "@components/Message/Message.jsx";
 import { useEffect, useState } from "react";
-import { getProducts } from "@/apis/productsService.js";
+import { searchProducts } from "@/apis/productsService.js";
+import { getErrorMessage } from "@/apis/errors.js";
 import PopularProduct from "../PopularProduct/PopularProduct";
 import SaleHomepage from "../SaleHomePage/SaleHomePage";
 
-function HomePage() {
+// 2 sản phẩm cạnh banner đếm ngược và 2 hàng 4 sản phẩm bên dưới
+const PRODUCT_COUNT = 10;
 
-const [listProducts, setListProducts] = useState([]);
+function HomePage() {
+  const [listProducts, setListProducts] = useState(null);
+  const [error, setError] = useState(null);
 
   const { container } = styles;
   useEffect(() => {
-    getProducts().then((res) => {
-      setListProducts(res.contents);
-    });
+    const controller = new AbortController();
+    searchProducts({ size: PRODUCT_COUNT, sortBy: "created_at" }, controller.signal)
+      .then((res) => setListProducts(res.content))
+      .catch((error) => {
+        if (!controller.signal.aborted) setError(error);
+      });
+    return () => controller.abort();
   }, []);
-
-  
 
   return (
     <>
-      <div>
-        <div className={container}>
-          <Header />
-          <Banner />
-          <Info />
-          <AdvanceHeadling />
-          <HeadingListProdouct data= {listProducts.slice(0,2)}/>
-          <PopularProduct data = {listProducts.slice(2,listProducts.length)}/>
-          <SaleHomepage />
-          <div
-            style={{
-              height: "200px",
-            }}
-          ></div>
-        </div>
+      <div className={container}>
+        <Banner />
+        <Info />
+        <AdvanceHeadling />
+        <HeadingListProdouct data={listProducts?.slice(0, 2) ?? []} />
+        {error && (
+          <Message title="Cannot load products" description={getErrorMessage(error)} />
+        )}
+        {listProducts?.length === 0 && (
+          <Message title="New products are coming soon" />
+        )}
+        <PopularProduct data={listProducts?.slice(2) ?? []} />
+        <SaleHomepage />
       </div>
     </>
   );

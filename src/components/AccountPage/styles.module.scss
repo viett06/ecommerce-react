@@ -1,0 +1,31 @@
+@import "@styles/_variables.module.scss";
+@import "@styles/_mixins.module.scss";
+
+.details {
+  max-width: 640px;
+  margin: 0;
+  border-top: 1px solid $border_color;
+  font-size: 14px;
+  line-height: 20px;
+
+  > div {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid $border_color;
+  }
+  dt {
+    color: $secondary;
+  }
+  dd {
+    margin: 0;
+    color: $primary;
+    overflow-wrap: anywhere;
+  }
+}
+.actions {
+  @include flex_box_custom(flex-start, center, 12px);
+  flex-wrap: wrap;
+  margin-top: 30px;
+}

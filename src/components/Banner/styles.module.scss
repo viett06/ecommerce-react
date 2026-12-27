@@ -22,3 +22,12 @@
   color: $th_color;
   margin-bottom: 25px;
 }
+@media (max-width: 900px) {
+  .content {
+    padding: 0 20px;
+    text-align: center;
+  }
+  .title {
+    font-size: 32px;
+  }
+}

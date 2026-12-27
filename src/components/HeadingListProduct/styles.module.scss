@@ -1,9 +1,19 @@
 @import "@styles/_variables.module.scss";
 @import "@styles/_mixins.module.scss";
 .container {
-  @include flex_box-custom(space-between, center, 10px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
   margin-top: 40px;
 }
 .containerItem {
-  @include flex_box-custom(center, center, 10px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
 }

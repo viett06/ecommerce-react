@@ -1,0 +1,102 @@
+@import "@styles/_variables.module.scss";
+@import "@styles/_mixins.module.scss";
+
+.container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: start;
+  gap: 40px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid $border_color;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 18px;
+  list-style: none;
+  border-bottom: 1px solid $border_color;
+}
+.row {
+  @include flex_box_custom(space-between, baseline, 16px);
+  font-size: 14px;
+  line-height: 20px;
+  color: $primary;
+
+  span:last-child {
+    white-space: nowrap;
+  }
+  strong {
+    font-size: 18px;
+  }
+}
+.errors {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: $error_color;
+}
+.methods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 13px;
+    color: $th_color;
+  }
+}
+.method {
+  @include flex_box_custom(flex-start, center, 12px);
+  @include radius_common(3px);
+  padding: 12px 14px;
+  border: 1px solid $border_color;
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: $primary;
+  }
+}
+.methodText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: $primary;
+
+  small {
+    font-size: 12px;
+    color: $secondary;
+  }
+}
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

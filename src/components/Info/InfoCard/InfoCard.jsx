@@ -4,7 +4,7 @@ function InfoCard({ title, des, src }) {
   return (
     <>
       <div className={containerCard}>
-        <img with={40} height={41} src={src} alt={src} />
+        <img width={40} height={41} src={src} alt="" />
         <div className={containerContent}>
           <div className={titles}>{title}</div>
           <div className={dess}>{des}</div>

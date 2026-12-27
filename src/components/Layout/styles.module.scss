@@ -7,3 +7,21 @@
   max-width: 1250px;
   height: auto;
 }
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.page {
+  flex: 1;
+}
+.belowHeader {
+  padding: 120px 20px 80px;
+}
+// Header xuống 2-3 dòng trên màn hình nhỏ
+@media (max-width: 900px) {
+  .belowHeader {
+    padding-top: 165px;
+  }
+}

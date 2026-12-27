@@ -1,0 +1,59 @@
+@import "@styles/_variables.module.scss";
+@import "@styles/_mixins.module.scss";
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.titles {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 400;
+  text-align: center;
+  color: $four-color;
+}
+.des {
+  margin: -8px 0 24px;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  color: $th_color;
+}
+.errors {
+  @include radius_common(3px);
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid $error_color;
+  font-size: 13px;
+  line-height: 20px;
+  color: $error_color;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.footers {
+  @include flex_box_custom(space-between, center, 12px);
+  flex-wrap: wrap;
+  margin-top: 24px;
+  font-size: 13px;
+  color: $th_color;
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+.linkBtn {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 13px;
+  color: $th_color;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

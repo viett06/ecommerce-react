@@ -1,0 +1,99 @@
+@import "@styles/_variables.module.scss";
+@import "@styles/_mixins.module.scss";
+
+.container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 40px;
+}
+.list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid $border_color;
+}
+.itemRow {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto 130px;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid $border_color;
+
+  img {
+    display: block;
+    width: 90px;
+    height: 120px;
+    object-fit: cover;
+    background-color: #f5f5f5;
+  }
+}
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: $th_color;
+}
+.itemName {
+  font-size: 16px;
+  line-height: 22px;
+  color: $four-color;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+.itemTotal {
+  text-align: right;
+  font-size: 14px;
+  color: $primary;
+}
+.clearBtn {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 13px;
+  text-decoration: underline;
+  color: $th_color;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: wait;
+  }
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid $border_color;
+}
+.row {
+  @include flex_box_custom(space-between, baseline, 12px);
+  font-size: 14px;
+  color: $primary;
+
+  strong {
+    font-size: 18px;
+  }
+}
+.warning {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: $error_color;
+}
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .itemRow {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 12px 16px;
+  }
+}

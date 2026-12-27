@@ -25,3 +25,16 @@
     font-size: 16px;
   }
 }
+@media (max-width: 1200px) {
+  .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    height: auto;
+    gap: 20px;
+  }
+  .containerCard {
+    justify-content: flex-start;
+    width: auto;
+    height: auto;
+  }
+}

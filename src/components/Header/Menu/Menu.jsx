@@ -1,10 +1,16 @@
+import { Link } from "react-router-dom";
 import styles from "../styles.module.scss";
-function Menu({ content, href }) {
+// Có onClick thì là nút bấm (đăng xuất), không có thì là link
+function Menu({ content, href, state, onClick }) {
   const { menu } = styles;
-  return (
-    <>
-      <div className={menu}>{content}</div>
-    </>
+  return onClick ? (
+    <button type="button" className={menu} onClick={onClick}>
+      {content}
+    </button>
+  ) : (
+    <Link className={menu} to={href} state={state}>
+      {content}
+    </Link>
   );
 }
 

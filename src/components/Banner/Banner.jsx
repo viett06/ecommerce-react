@@ -10,7 +10,7 @@ function Banner() {
           <div className={des}>
             Make your celebrations even more special this years with beautiful
           </div>
-          <Button content={"Go to Shop"} />
+          <Button content={"Go to Shop"} to="/shop" />
         </div>
       </div>
     </>

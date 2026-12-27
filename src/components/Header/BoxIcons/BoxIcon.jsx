@@ -3,8 +3,6 @@ import facebookIcon from "@icons/svgs/facebook.svg";
 import instagramIcon from "@icons/svgs/instagram.svg";
 import youtubeIcon from "@icons/svgs/youtube.svg";
 import cart from "@icons/svgs/cart.svg";
-import reload from "@icons/svgs/reload.svg";
-import heart from "@icons/svgs/heart.svg";
 function BoxIcon({ type, noStyle = false }) {
   const { BoxIcon, NoBoxIcon } = styles;
   const handleRenderIcon = (type) => {
@@ -17,17 +15,13 @@ function BoxIcon({ type, noStyle = false }) {
         return youtubeIcon;
       case "ca":
         return cart;
-      case "re":
-        return reload;
-      case "he":
-        return heart;
     }
   };
 
   return (
     <>
       <div className={!noStyle ? BoxIcon : NoBoxIcon}>
-        <img src={handleRenderIcon(type)} alt={type} />
+        <img src={handleRenderIcon(type)} alt="" />
       </div>
     </>
   );

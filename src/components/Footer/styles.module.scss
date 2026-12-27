@@ -1,0 +1,26 @@
+@import "@styles/_variables.module.scss";
+@import "@styles/_mixins.module.scss";
+
+.container {
+  @include flex_box_custom(center, center, 20px);
+  flex-direction: column;
+  padding: 40px 20px;
+  border-top: 1px solid $border_color;
+  text-align: center;
+}
+.menu {
+  @include flex_box_custom(center, center, 32px);
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: $primary;
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+.payments {
+  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: $th_color;
+}

@@ -7,9 +7,13 @@
   top: 0px;
   left: 0px;
   right: 0px;
+  z-index: 10;
 }
 .containerHeader {
-  width: 1250px;
+  width: 100%;
+  max-width: 1250px;
+  padding: 0 20px;
+  box-sizing: border-box;
   display: flex; // use flexbox for layout
   align-items: center; // vertically center items
   justify-content: space-between; // space items evenly with space round
@@ -34,10 +38,13 @@
   @include flex_box_custom(center, center, 20px);
 }
 .containerMenu {
-  @include flex_box_custom(center, center, 40px);
+  @include flex_box_custom(center, center, 32px);
 }
 .menu {
-  padding-top: 8px;
+  border: none;
+  background: none;
+  padding: 8px 0 0;
+  white-space: nowrap;
   cursor: pointer;
   font-size: 16px;
   color: $primary;
@@ -56,4 +63,47 @@
 .menu:hover::after {
   opacity: 1;
   transform: scale(1);
+}
+.cartLink {
+  position: relative;
+}
+.cartCount {
+  @include flex_box_custom(center, center, 0px);
+  @include radius_common(9px);
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  font-size: 11px;
+  color: $white;
+  background-color: $primary;
+}
+@media (max-width: 1100px) {
+  .socials {
+    display: none;
+  }
+  .containerMenu {
+    gap: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .containerHeader {
+    height: auto;
+    padding-top: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 24px;
+
+    > a {
+      order: -1;
+      width: 100%;
+      text-align: center;
+    }
+  }
+  .menu {
+    font-size: 14px;
+  }
 }

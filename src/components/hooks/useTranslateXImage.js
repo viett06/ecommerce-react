@@ -1,26 +1,19 @@
-import useScrollHandling from '@/hooks/useScrollHandling';
-import { useEffect } from 'react';
-import { useState } from 'react';
+import useScrollHandling from "./useScrollHandling.js";
+import { useEffect } from "react";
+import { useState } from "react";
 
-const useTranslateXImage = () => {
-    const { scrollPosition, scrollDriction } = useScrollHandling();
-    const [translateXPosition, setTranslateXPosition] = useState(80);
+const MAX_TRANSLATE = 80;
 
-    const handleTranslateX = () => {
-        if (scrollDriction === 'down' && scrollPosition >= 1500) {
-            setTranslateXPosition(
-                translateXPosition <= 0 ? 0 : translateXPosition - 1
-            );
-        } else if (scrollDriction === 'up') {
-            setTranslateXPosition(
-                translateXPosition >= 80 ? 80 : translateXPosition + 1
-            );
-        }
-    };
+// Ảnh lệch 80px khi khối vừa ló ra ở đáy màn hình, về đúng chỗ khi cả khối đã hiện hết
+const useTranslateXImage = (ref) => {
+    const { scrollPosition } = useScrollHandling();
+    const [translateXPosition, setTranslateXPosition] = useState(MAX_TRANSLATE);
 
     useEffect(() => {
-        handleTranslateX();
-    }, [scrollPosition]);
+        const { top, height } = ref.current.getBoundingClientRect();
+        const visible = Math.min(Math.max((window.innerHeight - top) / height, 0), 1);
+        setTranslateXPosition(Math.round(MAX_TRANSLATE * (1 - visible)));
+    }, [scrollPosition, ref]);
 
     return {
         translateXPosition

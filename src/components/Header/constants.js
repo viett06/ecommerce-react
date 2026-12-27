@@ -1,17 +1,8 @@
-const dataBoxIcon = [
-  { type: "fa", href: "#" },
-  { type: "ins", href: "#" },
-  { type: "ytb", href: "#" },
-  { type: "ca", href: "#" },
-  { type: "re", href: "#" },
-  { type: "he", href: "#" },
-];
+// Các icon mạng xã hội, chưa có trang nào để dẫn tới
+const dataBoxIcon = [{ type: "fa" }, { type: "ins" }, { type: "ytb" }];
 const dataMenu = [
-  { content: "Element", href: "#" },
-  { content: "Our Shop", href: "#" },
-  { content: "About us", href: "#" },
-  { content: "Contacts", href: "#" },
-  { content: "Search", href: "#" },
-  { content: "Sign in", href: "#" },
+  { content: "Home", href: "/" },
+  { content: "Our Shop", href: "/shop" },
+  { content: "My Orders", href: "/orders" },
 ];
 export { dataBoxIcon, dataMenu };

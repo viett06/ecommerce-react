@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { getBrands, getCategories, searchProducts } from "@/apis/productsService.js";
+import { useOutletContext, useSearchParams } from "react-router-dom";
+import { getBrands, searchProducts } from "@/apis/productsService.js";
 import { getErrorMessage } from "@/apis/errors.js";
 import Button from "@components/Button/Button.jsx";
-import MainLayout from "@components/Layout/Layout.jsx";
 import Message from "@components/Message/Message.jsx";
-import PageTitle from "@components/PageTitle/PageTitle.jsx";
+import PageHero from "@components/PageHero/PageHero.jsx";
 import Pagination from "@components/Pagination/Pagination.jsx";
 import ProductList from "@components/ProductList/ProductList.jsx";
 import Filters from "./Filters.jsx";
@@ -16,12 +15,13 @@ const PAGE_SIZE = 12;
 
 // Bộ lọc nằm trên URL, nên tải lại trang hay gửi link cho người khác vẫn giữ nguyên
 function ShopPage() {
-  const { container, content, toolbar, sortSelect, loading } = styles;
+  const { container, content, intro, toolbar, sortSelect, loading } = styles;
+  const { categories } = useOutletContext();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.toString();
   // result.query: kết quả này của bộ lọc nào, khác với URL nghĩa là đang tải
   const [result, setResult] = useState(null);
-  const [options, setOptions] = useState({ categories: [], brands: [] });
+  const [brands, setBrands] = useState([]);
 
   const filters = Object.fromEntries(
     FILTER_NAMES.map((name) => [name, searchParams.get(name) ?? ""])
@@ -30,10 +30,8 @@ function ShopPage() {
   const page = Math.max(1, Number.parseInt(searchParams.get("page"), 10) || 1);
 
   useEffect(() => {
-    // Không tải được danh mục thì vẫn tìm theo từ khóa và giá được
-    Promise.all([getCategories(), getBrands()])
-      .then(([categories, brands]) => setOptions({ categories, brands }))
-      .catch(() => {});
+    // Không tải được hãng thì vẫn tìm theo danh mục và giá được
+    getBrands().then(setBrands).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -72,24 +70,35 @@ function ShopPage() {
   const isLoading = result?.query !== query;
   const products = result?.data?.content ?? [];
   const total = result?.data?.totalElements ?? 0;
+  const category = categories.find(({ id }) => String(id) === filters.categoryId);
+  const title = filters.keyword
+    ? `Kết quả tìm “${filters.keyword}”`
+    : (category?.name ?? "Tất cả sản phẩm");
 
   return (
-    <MainLayout>
-      <PageTitle>Our Shop</PageTitle>
-      <div className={container}>
+    <>
+      <PageHero
+        key={title}
+        title={title}
+        parents={title === "Tất cả sản phẩm" ? [] : [{ label: "Sản phẩm", to: "/shop" }]}
+      />
+      <main className={container}>
         {/* key: bấm Back hay xóa bộ lọc thì các ô nhập cũng đổi theo URL */}
         <Filters
           key={FILTER_NAMES.map((name) => filters[name]).join("|")}
           filters={filters}
-          options={options}
+          options={{ categories, brands }}
           onApply={updateParams}
         />
         <section className={content} aria-busy={isLoading}>
+          {category?.description && !filters.keyword && (
+            <p className={intro}>{category.description}</p>
+          )}
           <div className={toolbar}>
-            <span>{result?.data ? `${total} products` : ""}</span>
+            <span>{result?.data ? `${total} sản phẩm` : ""}</span>
             <select
               className={sortSelect}
-              aria-label="Sort products"
+              aria-label="Sắp xếp sản phẩm"
               value={sort}
               onChange={(event) => updateParams({ sort: event.target.value })}
             >
@@ -101,17 +110,17 @@ function ShopPage() {
             </select>
           </div>
 
-          {!result && <Message title="Loading products..." />}
+          {!result && <Message title="Đang tải sản phẩm..." />}
           {result?.error && (
             <Message
-              title="Cannot load products"
+              title="Không tải được sản phẩm"
               description={getErrorMessage(result.error)}
             />
           )}
           {result?.data && products.length === 0 && (
-            <Message title="No products found">
+            <Message title="Không tìm thấy sản phẩm nào">
               <Button
-                content="Clear filters"
+                content="Xóa bộ lọc"
                 isPrimary={false}
                 onClick={() => setSearchParams({})}
               />
@@ -126,8 +135,8 @@ function ShopPage() {
             onChange={(nextPage) => updateParams({ page: String(nextPage) })}
           />
         </section>
-      </div>
-    </MainLayout>
+      </main>
+    </>
   );
 }
 

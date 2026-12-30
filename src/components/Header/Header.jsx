@@ -1,99 +1,124 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import BoxIcon from "./BoxIcons/BoxIcon";
-import { dataBoxIcon } from "./constants";
-import { dataMenu } from "./constants";
-import Menu from "./Menu/Menu";
-import styles from "./styles.module.scss";
-import logo from "@images/Logo-shop.png";
-import { logout } from "@/apis/authService.js";
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import classNames from "classnames";
+import SITE from "@/config/site.js";
 import { useCart } from "@/contexts/CartContext.js";
-import useAuth from "@components/hooks/useAuth.js";
-function Header() {
+import Icon from "@components/Icon/Icon.jsx";
+import AccountMenu from "./AccountMenu.jsx";
+import styles from "./styles.module.scss";
+
+function Header({ categories }) {
   const {
-    containerBoxIcon,
-    containerMenu,
-    containerHeader,
-    containerBox,
-    container,
-    cartLink,
+    topBar,
+    topBarExtra,
+    mainBar,
+    mainBarInner,
+    logo,
+    search,
+    hotline,
+    iconLink,
     cartCount,
-    socials,
+    navBar,
+    navList,
+    activeLink,
   } = styles;
-  const { user, isAdmin } = useAuth();
   const { cart } = useCart();
   const navigate = useNavigate();
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const [searchParams] = useSearchParams();
+  const isShop = pathname === "/shop";
+  const keyword = (isShop && searchParams.get("keyword")) || "";
+  const categoryId = isShop ? searchParams.get("categoryId") : null;
 
-  const handleLogout = async () => {
-    // flushSync: rời trang hiện tại xong mới xóa phiên, nếu không RequireAuth sẽ đẩy sang trang đăng nhập
-    await navigate("/", { flushSync: true });
-    // Phiên trên máy này đã xóa rồi, máy chủ không trả lời cũng không sao
-    logout().catch(() => {});
+  const handleSearch = (event) => {
+    event.preventDefault();
+    const value = new FormData(event.target).get("keyword").trim();
+    navigate(value ? `/shop?${new URLSearchParams({ keyword: value })}` : "/shop");
   };
 
+  // Header không bọc trong một thẻ, để riêng thanh giữa dính lại khi cuộn trang
   return (
     <>
-      <header className={container}>
-        <div className={containerHeader}>
-          <div className={containerBox}>
-            <div className={`${containerBoxIcon} ${socials}`}>
-              {dataBoxIcon.map((item) => {
-                return <BoxIcon key={item.type} type={item.type} />;
-              })}
-            </div>
-            <nav className={containerMenu}>
-              {dataMenu.map((item) => {
-                return (
-                  <Menu
-                    key={item.content}
-                    content={item.content}
-                    href={item.href}
-                  />
-                );
-              })}
-            </nav>
-          </div>
-          <Link to="/">
-            <img
-              src={logo}
-              alt="Home"
-              style={{
-                width: "153px",
-                height: "53px",
-              }}
-            />
+      <div className={topBar}>
+        <span className={topBarExtra}>{SITE.slogan}</span>
+        <span className={topBarExtra}>Giao hàng tận nơi</span>
+        <span>
+          Tư vấn: <a href={SITE.hotlineUrl}>{SITE.hotline}</a>
+        </span>
+      </div>
+
+      <header className={mainBar}>
+        <div className={mainBarInner}>
+          <Link to="/" className={logo}>
+            <img src="/favicon.svg" alt="" width={46} height={46} />
+            <span>
+              <strong>{SITE.name}</strong>
+              <small>{SITE.slogan}</small>
+            </span>
           </Link>
-          <div className={containerBox}>
-            <nav className={containerMenu}>
-              <Menu content="Search" href="/shop" state={{ focusSearch: true }} />
-              {isAdmin && <Menu content="Admin" href="/admin" />}
-              {user ? (
-                <>
-                  <Menu content="Account" href="/account" />
-                  <Menu content="Sign out" onClick={handleLogout} />
-                </>
-              ) : (
-                <Menu
-                  content="Sign in"
-                  href="/login"
-                  // đang ở trang đăng nhập thì giữ nguyên trang cần quay lại
-                  state={location.state?.from ? location.state : { from: location }}
-                />
-              )}
-            </nav>
-            <Link
-              to="/cart"
-              className={cartLink}
-              aria-label={`Cart, ${cart.totalQuantity} items`}
-            >
-              <BoxIcon type="ca" noStyle={true} />
-              {cart.totalQuantity > 0 && (
-                <span className={cartCount}>{cart.totalQuantity}</span>
-              )}
-            </Link>
-          </div>
+
+          {/* key: từ khóa trên URL đổi thì ô tìm kiếm cũng đổi theo */}
+          <form key={keyword} className={search} role="search" onSubmit={handleSearch}>
+            <input
+              type="search"
+              name="keyword"
+              aria-label="Tìm sản phẩm"
+              placeholder="Tìm mật ong trắng, mật hoa núi..."
+              defaultValue={keyword}
+            />
+            <button type="submit" aria-label="Tìm">
+              <Icon name="search" size={20} />
+            </button>
+          </form>
+
+          <a href={SITE.hotlineUrl} className={hotline}>
+            <Icon name="phone" />
+            <span>
+              <small>Hotline</small>
+              <strong>{SITE.hotline}</strong>
+            </span>
+          </a>
+          <AccountMenu />
+          <Link
+            to="/cart"
+            className={iconLink}
+            aria-label={`Giỏ hàng, ${cart.totalQuantity} sản phẩm`}
+          >
+            <Icon name="cart" />
+            <span className={cartCount}>{cart.totalQuantity}</span>
+          </Link>
         </div>
       </header>
+
+      <nav className={navBar} aria-label="Danh mục sản phẩm">
+        <ul className={navList}>
+          <li>
+            <Link
+              to="/shop"
+              className={classNames({ [activeLink]: isShop && !categoryId && !keyword })}
+            >
+              Tất cả sản phẩm
+            </Link>
+          </li>
+          {categories.map(({ id, name }) => (
+            <li key={id}>
+              <Link
+                to={`/shop?categoryId=${id}`}
+                className={classNames({ [activeLink]: categoryId === String(id) })}
+              >
+                {name}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <NavLink
+              to="/cam-nang"
+              className={({ isActive }) => classNames({ [activeLink]: isActive })}
+            >
+              Cẩm nang
+            </NavLink>
+          </li>
+        </ul>
+      </nav>
     </>
   );
 }

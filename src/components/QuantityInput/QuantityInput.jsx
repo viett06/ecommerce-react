@@ -10,7 +10,7 @@ function QuantityInput({ value, stock, onChange, disabled = false }) {
       <button
         type="button"
         className={btn}
-        aria-label="Decrease quantity"
+        aria-label="Giảm số lượng"
         disabled={disabled || value <= 1}
         // Kho có thể đã giảm xuống dưới số đang chọn: bấm một lần là về mức còn đủ
         onClick={() => onChange(Math.max(1, Math.min(value - 1, max)))}
@@ -21,7 +21,7 @@ function QuantityInput({ value, stock, onChange, disabled = false }) {
       <button
         type="button"
         className={btn}
-        aria-label="Increase quantity"
+        aria-label="Tăng số lượng"
         disabled={disabled || value >= max}
         onClick={() => onChange(value + 1)}
       >

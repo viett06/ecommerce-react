@@ -48,6 +48,9 @@
     font-size: 18px;
   }
 }
+.amounts .row {
+  padding: 6px 0;
+}
 .orderRow {
   display: grid;
   grid-template-columns: 2fr 1.5fr 1fr 1fr;
@@ -63,6 +66,9 @@
   &:hover .orderNumber {
     text-decoration: underline;
   }
+}
+.adminRow {
+  grid-template-columns: 2fr 1.2fr 1.4fr 1fr 1fr 1.2fr;
 }
 .orderNumber {
   color: $primary;

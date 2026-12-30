@@ -1,9 +1,27 @@
-$primary: #333; // đặt tên một biến trong scss dùng dấu dolar
-$secondary: #888;
-$th_color: #555;
+$primary: #2b1a12; // màu chữ chính. Đặt tên một biến trong scss dùng dấu dolar
+$secondary: #7a675a;
+$th_color: #6a5648;
 $white: #fff;
-$sub_color: #404040;
-$four-color: #222;
-$border_color: #e1e1e1;
+$sub_color: #4e3b2f;
+$four-color: #2b1a12;
+$border_color: #e8dcc6;
 $error_color: #b3261e;
-$success_color: #2e7d32;
+$success_color: #4c6328;
+
+// Màu thương hiệu: màu mật ong, sáp ong và gỗ, điểm đỏ thiên thảo của Kyrgyzstan
+$brand: #9e2b1c; // đỏ thiên thảo: nút chính, link
+$brand_dark: #7c1f13;
+$heading: #42210f; // tiêu đề
+$walnut: #2b1810; // nâu gỗ óc chó: footer, các mảng tối
+$amber_deep: #7d3812; // mật hoa núi sẫm
+$accent: #dd9427; // hổ phách: nút nổi bật
+$accent_hover: #ebaa45;
+$accent_ink: #2b1810; // chữ trên nền $accent
+$honey_light: #f0c36a; // chữ vàng trên nền tối
+$price_color: #9e2b1c;
+$gray_bg: #faf4e8; // kem sáp ong
+$cream_bg: #f4e7cf; // giấy kraft nhạt
+$card_shadow: 0 2px 12px rgba(66, 33, 15, 0.07);
+
+// Font tiêu đề, có đủ chữ Việt và chữ Kyrgyz
+$display: "Philosopher", "Palatino", Georgia, serif;

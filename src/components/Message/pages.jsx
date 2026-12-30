@@ -3,8 +3,8 @@ import Message from "./Message.jsx";
 
 function NotFoundPage() {
   return (
-    <Message title="Page not found">
-      <Button content="Go to Shop" to="/shop" />
+    <Message title="Không tìm thấy trang này">
+      <Button content="Xem sản phẩm" to="/shop" />
     </Message>
   );
 }
@@ -12,10 +12,10 @@ function NotFoundPage() {
 function ErrorPage() {
   return (
     <Message
-      title="Something went wrong"
-      description="Please reload the page and try again."
+      title="Có lỗi xảy ra"
+      description="Vui lòng tải lại trang rồi thử lại."
     >
-      <Button content="Reload" onClick={() => window.location.reload()} />
+      <Button content="Tải lại" onClick={() => window.location.reload()} />
     </Message>
   );
 }

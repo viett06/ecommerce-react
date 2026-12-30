@@ -29,11 +29,15 @@ const getProduct = async (id) => {
   };
 };
 
-// [{ id, name }], sắp xếp theo tiếng Việt vì database có thể xếp "Đ" sau "Z"
+// [{ id, name, description }], sắp xếp theo tiếng Việt vì database có thể xếp "Đ" sau "Z"
 const getCategories = async () => {
   const res = await axiosClient.get("/api/v1/categories", { skipAuth: true });
   return res.data.data
-    .map(({ categoryId, categoryName }) => ({ id: categoryId, name: categoryName }))
+    .map(({ categoryId, categoryName, description }) => ({
+      id: categoryId,
+      name: categoryName,
+      description,
+    }))
     .sort((a, b) => a.name.localeCompare(b.name, "vi"));
 };
 
@@ -51,6 +55,18 @@ const createProduct = async (formData) => {
   return res.data.data;
 };
 
+// Không gửi image hoặc quantity thì backend giữ ảnh và tồn kho cũ
+const updateProduct = async (id, formData) => {
+  const res = await axiosClient.put(`/api/v1/products/${id}`, formData, {
+    timeout: 60000,
+  });
+  return res.data.data;
+};
+
+const deleteProduct = async (id) => {
+  await axiosClient.delete(`/api/v1/products/${id}`);
+};
+
 const createCategory = async (category) => {
   const res = await axiosClient.post("/api/v1/categories", category);
   return res.data.data;
@@ -62,5 +78,7 @@ export {
   getCategories,
   getBrands,
   createProduct,
+  updateProduct,
+  deleteProduct,
   createCategory,
 };

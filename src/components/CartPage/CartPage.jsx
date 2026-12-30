@@ -11,7 +11,7 @@ import CartItem from "./CartItem.jsx";
 import styles from "./styles.module.scss";
 
 function CartPage() {
-  const { container, list, clearBtn, summary, row, warning } = styles;
+  const { container, list, clearBtn, summary, row, note, warning } = styles;
   const { cart, error, isLoading, refresh, updateItem, removeItem, clear } = useCart();
   const showToast = useToast();
   // Mỗi lúc chỉ đổi một thứ, để kết quả về sau không ghi đè kết quả mới hơn
@@ -82,6 +82,7 @@ function CartPage() {
             <span>Total</span>
             <strong>{formatPrice(cart.totalAmount)}</strong>
           </div>
+          <p className={note}>Shipping is calculated at checkout.</p>
           {canCheckout ? (
             <Button content="Checkout" to="/checkout" isFullWidth />
           ) : (

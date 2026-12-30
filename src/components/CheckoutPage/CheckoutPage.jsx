@@ -88,7 +88,7 @@ function CartCheckout({ profile }) {
         quantity: item.quantity,
         total: item.totalPrice,
       }))}
-      totalAmount={totalAmount}
+      subtotal={totalAmount}
       onPlaceOrder={placeOrder}
     />
   );
@@ -125,7 +125,7 @@ function DirectCheckout({ productId, quantity, profile }) {
     <CheckoutForm
       profile={profile}
       items={[{ id: productId, name: product.name, quantity, total }]}
-      totalAmount={total}
+      subtotal={total}
       onPlaceOrder={(request) => createDirectOrder({ ...request, productId, quantity })}
     />
   );

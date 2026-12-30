@@ -4,9 +4,9 @@ import useSubmit from "@components/hooks/useSubmit.js";
 import styles from "./styles.module.scss";
 
 // onSubmit nhận FormData và trả về lời báo thành công.
-// children nhận lỗi của từng ô để hiện ngay dưới ô đó
-function AdminForm({ title, submitLabel, onSubmit, children }) {
-  const { form, errors } = styles;
+// Có onCancel thì hiện thêm nút hủy. children nhận lỗi của từng ô để hiện ngay dưới ô đó
+function AdminForm({ title, submitLabel, onSubmit, onCancel, children }) {
+  const { form, formActions, errors } = styles;
   const showToast = useToast();
   const { run, isSubmitting, errorMessage, fieldErrors } = useSubmit();
 
@@ -28,11 +28,21 @@ function AdminForm({ title, submitLabel, onSubmit, children }) {
           {errorMessage}
         </p>
       )}
-      <Button
-        content={isSubmitting ? "Please wait..." : submitLabel}
-        type="submit"
-        disabled={isSubmitting}
-      />
+      <div className={formActions}>
+        <Button
+          content={isSubmitting ? "Please wait..." : submitLabel}
+          type="submit"
+          disabled={isSubmitting}
+        />
+        {onCancel && (
+          <Button
+            content="Cancel"
+            isPrimary={false}
+            disabled={isSubmitting}
+            onClick={onCancel}
+          />
+        )}
+      </div>
     </form>
   );
 }

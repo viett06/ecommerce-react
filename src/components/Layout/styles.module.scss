@@ -16,12 +16,12 @@
 .page {
   flex: 1;
 }
-.belowHeader {
-  padding: 120px 20px 80px;
+.padded {
+  padding: 40px 20px 80px;
 }
-// Header xuống 2-3 dòng trên màn hình nhỏ
-@media (max-width: 900px) {
-  .belowHeader {
-    padding-top: 165px;
+// Chừa chỗ cho thanh liên hệ ở đáy màn hình điện thoại
+@media (max-width: 700px) {
+  .app {
+    padding-bottom: 56px;
   }
 }

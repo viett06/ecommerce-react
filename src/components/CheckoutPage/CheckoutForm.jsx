@@ -1,26 +1,36 @@
+import { useState } from "react";
+import { getErrorMessage } from "@/apis/errors.js";
 import { formatPrice } from "@/utils/format.js";
 import Button from "@components/Button/Button.jsx";
 import FormField from "@components/FormField/FormField.jsx";
 import MainLayout from "@components/Layout/Layout.jsx";
 import PageTitle from "@components/PageTitle/PageTitle.jsx";
 import useOrderPlaced from "@components/hooks/useOrderPlaced.js";
+import useShippingOptions from "@components/hooks/useShippingOptions.js";
 import useSubmit from "@components/hooks/useSubmit.js";
 import PaymentMethods from "./PaymentMethods.jsx";
+import ShippingMethods from "./ShippingMethods.jsx";
 import styles from "./styles.module.scss";
 
-function CheckoutForm({ profile, items, totalAmount, onPlaceOrder }) {
-  const { container, form, columns, summary, list, row, errors } = styles;
+// subtotal: tiền hàng, phí giao được cộng thêm ở đây
+function CheckoutForm({ profile, items, subtotal, onPlaceOrder }) {
+  const { container, form, columns, summary, list, row, errors, shippingError } =
+    styles;
   const { run, isSubmitting, error, errorMessage } = useSubmit();
   const onOrderPlaced = useOrderPlaced();
+  const shipping = useShippingOptions(subtotal);
+  const [shippingMethod, setShippingMethod] = useState("STANDARD");
+  const shippingFee = shipping.options?.find(({ method }) => method === shippingMethod)?.fee;
 
   const handleSubmit = (event) => {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(event.target));
-    const recipient = [values.fullName, values.phoneNumber, values.address];
     run(async () => {
       const order = await onPlaceOrder({
-        // Backend chỉ có một ô địa chỉ, nên ghép cả tên và số điện thoại người nhận vào
-        shippingAddress: recipient.map((value) => value.trim()).join(", "),
+        recipientName: values.fullName.trim(),
+        recipientPhone: values.phoneNumber.trim(),
+        shippingAddress: values.address.trim(),
+        shippingMethod,
         billingAddress: values.billingAddress.trim() || null,
         notes: values.notes.trim() || null,
         paymentMethod: values.paymentMethod,
@@ -45,6 +55,7 @@ function CheckoutForm({ profile, items, totalAmount, onPlaceOrder }) {
               label="Recipient's name"
               name="fullName"
               autoComplete="name"
+              maxLength={100}
               defaultValue={profile?.fullName ?? ""}
               pattern=".*\S.*"
               required
@@ -70,6 +81,21 @@ function CheckoutForm({ profile, items, totalAmount, onPlaceOrder }) {
           />
           <FormField label="Billing address (if different)" name="billingAddress" />
           <FormField label="Notes (optional)" name="notes" as="textarea" />
+          {shipping.options && (
+            <ShippingMethods
+              options={shipping.options}
+              value={shippingMethod}
+              onChange={setShippingMethod}
+            />
+          )}
+          {shipping.error && (
+            <div className={shippingError} role="alert">
+              <p className={errors}>
+                Cannot load the shipping fee. {getErrorMessage(shipping.error)}
+              </p>
+              <Button content="Try again" isPrimary={false} onClick={shipping.retry} />
+            </div>
+          )}
           <PaymentMethods />
         </div>
 
@@ -85,8 +111,22 @@ function CheckoutForm({ profile, items, totalAmount, onPlaceOrder }) {
             ))}
           </ul>
           <div className={row}>
+            <span>Subtotal</span>
+            <span>{formatPrice(subtotal)}</span>
+          </div>
+          <div className={row}>
+            <span>Shipping</span>
+            <span>
+              {shippingFee === undefined
+                ? "..."
+                : shippingFee > 0
+                  ? formatPrice(shippingFee)
+                  : "Free"}
+            </span>
+          </div>
+          <div className={row}>
             <span>Total</span>
-            <strong>{formatPrice(totalAmount)}</strong>
+            <strong>{formatPrice(subtotal + (shippingFee ?? 0))}</strong>
           </div>
           {message && (
             <p className={errors} role="alert">
@@ -97,7 +137,7 @@ function CheckoutForm({ profile, items, totalAmount, onPlaceOrder }) {
             content={isSubmitting ? "Placing order..." : "Place order"}
             type="submit"
             isFullWidth
-            disabled={isSubmitting}
+            disabled={isSubmitting || shippingFee === undefined}
           />
         </aside>
       </form>

@@ -6,6 +6,11 @@ const PAYMENT_METHODS = [
   { value: "MOMO", label: "MoMo", description: "You will be redirected to MoMo" },
 ];
 
+const SHIPPING_METHODS = {
+  STANDARD: "Standard delivery",
+  EXPRESS: "Express delivery",
+};
+
 const ORDER_STATUSES = {
   PENDING: "Pending",
   PROCESSING_FINISH: "Confirmed",
@@ -13,6 +18,13 @@ const ORDER_STATUSES = {
   DELIVERED: "Delivered",
   CANCELLED: "Cancelled",
   FAIL: "Failed",
+};
+
+// Các bước admin được chuyển tới. Đơn đã giao hoặc đã hủy thì không đổi được nữa
+const NEXT_ORDER_STATUSES = {
+  PENDING: ["PROCESSING_FINISH", "CANCELLED"],
+  PROCESSING_FINISH: ["SHIPPED", "CANCELLED"],
+  SHIPPED: ["DELIVERED", "CANCELLED"],
 };
 
 const PAYMENT_STATUSES = {
@@ -31,7 +43,9 @@ const getPaymentMethodLabel = (method) =>
 
 export {
   PAYMENT_METHODS,
+  SHIPPING_METHODS,
   ORDER_STATUSES,
+  NEXT_ORDER_STATUSES,
   PAYMENT_STATUSES,
   isOnlinePayment,
   getPaymentMethodLabel,

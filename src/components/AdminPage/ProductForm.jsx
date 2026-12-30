@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { createProduct } from "@/apis/productsService.js";
+import { createProduct, updateProduct } from "@/apis/productsService.js";
 import FormField from "@components/FormField/FormField.jsx";
 import AdminForm from "./AdminForm.jsx";
 import styles from "./styles.module.scss";
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // giới hạn của backend
 
-function ProductForm({ categories, categoriesError }) {
+// Có product thì là form sửa, nơi gọi phải đặt key theo sản phẩm
+function ProductForm({ product, categories, categoriesError, onSaved, onCancel }) {
   const [imageError, setImageError] = useState(null);
 
   const checkImage = (event) => {
@@ -17,17 +18,33 @@ function ProductForm({ categories, categoriesError }) {
   };
 
   const handleSubmit = async (formData) => {
-    const product = await createProduct(formData);
-    return `Created "${product.name}" (ID ${product.id})`;
+    if (!product) {
+      const created = await createProduct(formData);
+      onSaved();
+      return `Created "${created.name}" (ID ${created.id})`;
+    }
+    // Không chọn ảnh mới thì trình duyệt gửi một file rỗng
+    if (formData.get("image").size === 0) formData.delete("image");
+    // Chỉ gửi tồn kho khi admin có sửa, để không ghi đè số vừa bị trừ vì có người đặt hàng
+    if (Number(formData.get("quantity")) === product.stockQuantity) formData.delete("quantity");
+    const updated = await updateProduct(product.id, formData);
+    onSaved();
+    return `Saved "${updated.name}"`;
   };
 
   return (
-    <AdminForm title="New product" submitLabel="Create product" onSubmit={handleSubmit}>
+    <AdminForm
+      title={product ? `Edit "${product.name}"` : "New product"}
+      submitLabel={product ? "Save changes" : "Create product"}
+      onSubmit={handleSubmit}
+      onCancel={onCancel}
+    >
       {(errors) => (
         <>
           <FormField
             label="Name"
             name="name"
+            defaultValue={product?.name}
             minLength={3}
             maxLength={100}
             required
@@ -37,6 +54,7 @@ function ProductForm({ categories, categoriesError }) {
             <FormField
               label="Brand"
               name="brand"
+              defaultValue={product?.brand}
               minLength={2}
               maxLength={100}
               required
@@ -44,8 +62,11 @@ function ProductForm({ categories, categoriesError }) {
             />
             <FormField
               label="Category"
+              // key: danh mục tải xong sau thì select mới chọn được giá trị ban đầu
+              key={categories.length}
               name="categoryId"
               as="select"
+              defaultValue={product?.categoryId}
               required
               error={categoriesError || errors.categoryId}
             >
@@ -59,6 +80,7 @@ function ProductForm({ categories, categoriesError }) {
             <FormField
               label="Price (₫)"
               name="price"
+              defaultValue={product?.price}
               type="number"
               min="1"
               max="99999999"
@@ -68,6 +90,7 @@ function ProductForm({ categories, categoriesError }) {
             <FormField
               label="Quantity"
               name="quantity"
+              defaultValue={product?.stockQuantity}
               type="number"
               min="0"
               max="10000"
@@ -78,6 +101,7 @@ function ProductForm({ categories, categoriesError }) {
           <FormField
             label="Description"
             name="description"
+            defaultValue={product?.description}
             as="textarea"
             maxLength={2000}
             error={errors.description}
@@ -87,10 +111,10 @@ function ProductForm({ categories, categoriesError }) {
             name="image"
             type="file"
             accept="image/jpeg,image/png,image/webp"
-            required
+            required={!product}
             onChange={checkImage}
             error={imageError || errors.image || errors.imageTypeValid}
-            hint="JPEG, PNG or WebP, up to 5MB"
+            hint={`JPEG, PNG or WebP, up to 5MB${product ? ". Leave empty to keep the current image" : ""}`}
           />
         </>
       )}

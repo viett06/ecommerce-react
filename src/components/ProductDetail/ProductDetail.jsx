@@ -1,14 +1,26 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { getProduct } from "@/apis/productsService.js";
+import { getProduct, searchProducts } from "@/apis/productsService.js";
 import { getErrorMessage } from "@/apis/errors.js";
+import SITE from "@/config/site.js";
 import Button from "@components/Button/Button.jsx";
-import MainLayout from "@components/Layout/Layout.jsx";
+import Icon from "@components/Icon/Icon.jsx";
 import Message from "@components/Message/Message.jsx";
+import PageHero from "@components/PageHero/PageHero.jsx";
+import ProductList from "@components/ProductList/ProductList.jsx";
 import QuantityInput from "@components/QuantityInput/QuantityInput.jsx";
 import useAddToCart from "@components/hooks/useAddToCart.js";
 import { formatPrice } from "@/utils/format.js";
 import styles from "./styles.module.scss";
+
+const PERKS = [
+  { icon: "leaf", title: "Nguồn gốc rõ ràng", description: "Ghi rõ hoa và vùng" },
+  { icon: "truck", title: "Giao hàng tận nơi", description: "Theo dõi đơn trên web" },
+  { icon: "box", title: "Nhận hàng rồi trả tiền", description: "Thanh toán COD" },
+  { icon: "card", title: "Quét mã chuyển khoản", description: "VietQR, VNPay, MoMo" },
+];
+
+const RELATED_COUNT = 4;
 
 function ProductDetail() {
   const { productId } = useParams();
@@ -17,7 +29,20 @@ function ProductDetail() {
 }
 
 function ProductContent({ productId }) {
-  const { container, boxImg, info, title, brands, prices, des, stock, actions } = styles;
+  const {
+    container,
+    main,
+    boxImg,
+    prices,
+    des,
+    stock,
+    soldOut,
+    actions,
+    hotline,
+    perks,
+    details,
+    description: descriptionStyle,
+  } = styles;
   const location = useLocation();
   const navigate = useNavigate();
   const { addToCart, isAdding } = useAddToCart();
@@ -38,12 +63,14 @@ function ProductContent({ productId }) {
 
   if (!product) {
     if (error) {
-      return <Message title="Cannot load this product" description={getErrorMessage(error)} />;
+      return (
+        <Message title="Không tải được sản phẩm" description={getErrorMessage(error)} />
+      );
     }
-    if (product === undefined) return <Message title="Loading product..." />;
+    if (product === undefined) return <Message title="Đang tải sản phẩm..." />;
     return (
-      <Message title="Product not found">
-        <Button content="Go to Shop" to="/shop" />
+      <Message title="Không tìm thấy sản phẩm này">
+        <Button content="Xem sản phẩm khác" to="/shop" />
       </Message>
     );
   }
@@ -51,49 +78,115 @@ function ProductContent({ productId }) {
   const { name, brand, image, price, description, categoryId, categoryName, stockQuantity } =
     product;
   const isSoldOut = !stockQuantity;
+  // Đoạn đầu nằm cạnh ảnh, các đoạn sau nằm ở khung mô tả bên dưới
+  const [summary, ...paragraphs] = (description ?? "").split(/\n+/).filter(Boolean);
+  const category = { label: categoryName, to: `/shop?categoryId=${categoryId}` };
 
   return (
-    <MainLayout>
-      <div className={container}>
-        <div className={boxImg}>
-          <img src={image} alt={name} />
-        </div>
-        <div className={info}>
-          <h1 className={title}>{name}</h1>
-          <p className={brands}>
-            {brand}
-            {categoryId && (
+    <>
+      <PageHero title={name} parents={[category]} />
+      <main className={container}>
+        <div className={main}>
+          <div className={boxImg}>
+            <img src={image} alt={name} />
+          </div>
+          <div>
+            <p className={prices}>{formatPrice(price)}</p>
+            {summary && <p className={des}>{summary}</p>}
+            {isSoldOut ? (
+              <p className={soldOut}>Hết hàng</p>
+            ) : (
               <>
-                {" · "}
-                <Link to={`/shop?categoryId=${categoryId}`}>{categoryName}</Link>
+                <p className={stock}>Còn {stockQuantity} sản phẩm</p>
+                <div className={actions}>
+                  <QuantityInput
+                    value={quantity}
+                    stock={stockQuantity}
+                    onChange={setQuantity}
+                  />
+                  <Button
+                    content={isAdding ? "Đang thêm..." : "Thêm vào giỏ hàng"}
+                    disabled={isAdding}
+                    onClick={() => addToCart(product, quantity)}
+                  />
+                  <Button
+                    content="Mua ngay"
+                    isAccent
+                    onClick={() =>
+                      navigate(`/checkout?productId=${productId}&quantity=${quantity}`, {
+                        state: { product },
+                      })
+                    }
+                  />
+                </div>
               </>
             )}
-          </p>
-          <p className={prices}>{formatPrice(price)}</p>
-          {description && <p className={des}>{description}</p>}
-          <p className={stock}>{isSoldOut ? "Sold out" : `${stockQuantity} in stock`}</p>
-          {!isSoldOut && (
-            <div className={actions}>
-              <QuantityInput value={quantity} stock={stockQuantity} onChange={setQuantity} />
-              <Button
-                content={isAdding ? "Adding..." : "Add to cart"}
-                disabled={isAdding}
-                onClick={() => addToCart(product, quantity)}
-              />
-              <Button
-                content="Buy now"
-                isPrimary={false}
-                onClick={() =>
-                  navigate(`/checkout?productId=${productId}&quantity=${quantity}`, {
-                    state: { product },
-                  })
-                }
-              />
+            <a href={SITE.hotlineUrl} className={hotline}>
+              <Icon name="phone" />
+              <span>
+                <small>Cần tư vấn? Gọi ngay</small>
+                <strong>{SITE.hotline}</strong>
+              </span>
+            </a>
+            <ul className={perks}>
+              {PERKS.map(({ icon, title, description }) => (
+                <li key={title}>
+                  <Icon name={icon} size={26} strokeWidth={1.6} />
+                  <div>
+                    <strong>{title}</strong>
+                    <small>{description}</small>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <section className={details}>
+          <h2>Thông tin sản phẩm</h2>
+          <dl>
+            <dt>Hãng</dt>
+            <dd>{brand}</dd>
+            <dt>Danh mục</dt>
+            <dd>
+              <Link to={category.to}>{categoryName}</Link>
+            </dd>
+          </dl>
+          {paragraphs.length > 0 && (
+            <div className={descriptionStyle}>
+              {paragraphs.map((text, index) => (
+                <p key={index}>{text}</p>
+              ))}
             </div>
           )}
-        </div>
-      </div>
-    </MainLayout>
+        </section>
+
+        <RelatedProducts productId={productId} categoryId={categoryId} />
+      </main>
+    </>
+  );
+}
+
+// Sản phẩm khác cùng danh mục. Không tải được thì bỏ qua phần này
+function RelatedProducts({ productId, categoryId }) {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    searchProducts({ categoryId, size: RELATED_COUNT + 1 }, controller.signal)
+      .then(({ content }) =>
+        setProducts(content.filter(({ id }) => id !== productId).slice(0, RELATED_COUNT))
+      )
+      .catch(() => {});
+    return () => controller.abort();
+  }, [productId, categoryId]);
+
+  if (products.length === 0) return null;
+  return (
+    <section className={styles.related}>
+      <h2>Sản phẩm cùng danh mục</h2>
+      <ProductList products={products} />
+    </section>
   );
 }
 

@@ -1,40 +1,61 @@
 @import "@styles/_variables.module.scss";
 @import "@styles/_mixins.module.scss";
 .container {
-  height: 144px;
-
-  background-color: $primary;
-  margin-top: -75px;
-  padding: 20px 50px;
-  @include flex_box_custom(space-between, center, 0px);
+  background-color: $white;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-sizing: border-box;
+  max-width: 1290px;
+  margin: 0 auto;
+  padding: 28px 20px;
 }
 .containerCard {
-  @include flex_box_custom(center, center, 18px);
-  width: 280px;
-  height: 104px;
+  @include flex_box_custom(flex-start, center, 14px);
+  padding: 4px 20px;
+
+  svg {
+    flex-shrink: 0;
+    color: $brand;
+  }
+  & + & {
+    border-left: 1px solid $border_color;
+  }
 }
 .containerContent {
-  @include flex_box_custom(center, flex-start, 8px);
-  flex-direction: column;
-  color: $white;
-  font-weight: 400;
-  .titles {
-    font-size: 17px;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
   }
-  .dess {
-    font-size: 16px;
+  small {
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+    color: $th_color;
   }
 }
-@media (max-width: 1200px) {
-  .container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    height: auto;
-    gap: 20px;
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 16px;
+  }
+  .containerCard:nth-child(odd) {
+    border-left: none;
+  }
+}
+@media (max-width: 700px) {
+  .cards {
+    padding: 16px 8px;
   }
   .containerCard {
-    justify-content: flex-start;
-    width: auto;
-    height: auto;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 8px;
+    text-align: center;
   }
 }

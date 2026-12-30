@@ -21,7 +21,7 @@ const useAddToCart = () => {
     setIsAdding(true);
     try {
       await addItem(product.id, quantity);
-      showToast(`Added "${product.name}" to your cart`);
+      showToast(`Đã thêm "${product.name}" vào giỏ hàng`);
     } catch (error) {
       showToast(getErrorMessage(error), "error");
     } finally {

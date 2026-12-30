@@ -29,3 +29,19 @@
   flex-wrap: wrap;
   margin-top: 30px;
 }
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 640px;
+
+  .actions {
+    margin-top: 0;
+  }
+}
+.errors {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: $error_color;
+}

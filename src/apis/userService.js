@@ -10,4 +10,14 @@ const getUser = async (userId) => {
   return res.data;
 };
 
-export { register, getUser };
+// Trường nào null thì được xóa. Email và username không đổi được
+const updateProfile = async (userId, { fullName, phoneNumber, address }) => {
+  const res = await axiosClient.put(`/user/v1/user/${userId}`, {
+    fullName,
+    phoneNumber,
+    address,
+  });
+  return res.data;
+};
+
+export { register, getUser, updateProfile };

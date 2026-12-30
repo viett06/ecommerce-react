@@ -1,45 +1,49 @@
-import { updateOrderStatus } from "@/apis/ordersService.js";
-import { ORDER_STATUSES, PAYMENT_STATUSES } from "@/utils/orderOptions.js";
+import {
+  NEXT_ORDER_STATUSES,
+  ORDER_STATUSES,
+  PAYMENT_STATUSES,
+} from "@/utils/orderOptions.js";
+import Button from "@components/Button/Button.jsx";
 import FormField from "@components/FormField/FormField.jsx";
-import AdminForm from "./AdminForm.jsx";
 import styles from "./styles.module.scss";
 
-// Backend chỉ cho đi theo thứ tự: PENDING -> PROCESSING_FINISH -> SHIPPED -> DELIVERED, hoặc hủy
-const NEXT_STATUSES = ["PROCESSING_FINISH", "SHIPPED", "DELIVERED", "CANCELLED"];
-const PAYMENT_CHOICES = ["PENDING", "COMPLETED"];
+function OrderStatusForm({ order, isSubmitting, onSubmit }) {
+  const { form, columns } = styles;
+  const { status, paymentResponse: payment } = order;
+  const nextStatuses = NEXT_ORDER_STATUSES[status];
+  if (!nextStatuses) return null;
 
-function OrderStatusForm() {
-  const handleSubmit = async (formData) => {
-    const { orderId, ...changes } = Object.fromEntries(formData);
-    await updateOrderStatus(orderId, changes);
-    return `Order ${orderId} is now ${ORDER_STATUSES[changes.orderStatus].toLowerCase()}`;
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(event.target));
+    // Đã trả tiền rồi thì form không có ô paymentStatus, gửi lại trạng thái cũ vì backend bắt buộc
+    onSubmit({ paymentStatus: payment.status, ...values });
   };
 
   return (
-    <AdminForm title="Update an order" submitLabel="Update order" onSubmit={handleSubmit}>
-      {() => (
-        <>
-          <FormField label="Order ID" name="orderId" type="number" min="1" required />
-          <div className={styles.columns}>
-            <FormField label="Order status" name="orderStatus" as="select">
-              {NEXT_STATUSES.map((status) => (
-                <option key={status} value={status}>
-                  {ORDER_STATUSES[status]}
-                </option>
-              ))}
-            </FormField>
-            <FormField label="Payment status" name="paymentStatus" as="select">
-              {PAYMENT_CHOICES.map((status) => (
-                <option key={status} value={status}>
-                  {PAYMENT_STATUSES[status]}
-                </option>
-              ))}
-            </FormField>
-          </div>
-          <FormField label="Note" name="note" hint="The customer can see this" />
-        </>
-      )}
-    </AdminForm>
+    <form className={form} onSubmit={handleSubmit}>
+      <h2>Update this order</h2>
+      <div className={columns}>
+        <FormField label="Order status" name="orderStatus" as="select">
+          {nextStatuses.map((next) => (
+            <option key={next} value={next}>
+              {ORDER_STATUSES[next]}
+            </option>
+          ))}
+        </FormField>
+        {payment.status === "PENDING" && (
+          <FormField label="Payment status" name="paymentStatus" as="select">
+            {["PENDING", "COMPLETED"].map((value) => (
+              <option key={value} value={value}>
+                {PAYMENT_STATUSES[value]}
+              </option>
+            ))}
+          </FormField>
+        )}
+      </div>
+      <FormField label="Note" name="note" hint="The customer can see this" />
+      <Button content="Update order" type="submit" disabled={isSubmitting} />
+    </form>
   );
 }
 

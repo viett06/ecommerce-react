@@ -3,9 +3,9 @@
 
 .container {
   @include flex_box_custom(space-between, center, 0px);
-  @include radius_common(3px);
+  @include radius_common(8px);
   width: 120px;
-  height: 42px;
+  height: 46px;
   box-sizing: border-box;
   border: 1px solid $border_color;
 }

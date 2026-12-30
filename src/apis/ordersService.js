@@ -46,7 +46,19 @@ const initiatePayment = async (orderId) => {
   return res.data;
 };
 
-// Chỉ dành cho admin
+// Chỉ dành cho admin: đơn của mọi khách, kèm customer. keyword tìm theo mã đơn, username, email
+const searchOrders = async ({ status, keyword, page, size }) => {
+  const res = await axiosClient.get("/api/v1/admin/orders", {
+    params: { status: status || undefined, keyword: keyword || undefined, page, size },
+  });
+  return res.data.data;
+};
+
+const getAnyOrder = async (orderId) => {
+  const res = await axiosClient.get(`/api/v1/admin/orders/${orderId}`).catch(nullIfNotFound);
+  return res && res.data.data;
+};
+
 const updateOrderStatus = async (orderId, { orderStatus, paymentStatus, note }) => {
   await axiosClient.patch(`/api/v1/orders/${orderId}/confirm`, null, {
     params: { orderStatus, paymentStatus, note: note || undefined },
@@ -65,6 +77,8 @@ export {
   reorder,
   cancelOrder,
   initiatePayment,
+  searchOrders,
+  getAnyOrder,
   updateOrderStatus,
   confirmPayment,
 };

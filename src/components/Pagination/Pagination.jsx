@@ -13,7 +13,7 @@ function Pagination({ page, totalPages, onChange }) {
 
   const pages = getVisiblePages(page, totalPages);
   return (
-    <nav className={pagination} aria-label="Pages">
+    <nav className={pagination} aria-label="Phân trang">
       {pages.map((number, index) => (
         <span key={number}>
           {index > 0 && number - pages[index - 1] > 1 && "… "}

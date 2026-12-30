@@ -2,25 +2,77 @@
 @import "@styles/_mixins.module.scss";
 
 .container {
-  @include flex_box_custom(center, center, 20px);
-  flex-direction: column;
-  padding: 40px 20px;
-  border-top: 1px solid $border_color;
-  text-align: center;
-}
-.menu {
-  @include flex_box_custom(center, center, 32px);
-  flex-wrap: wrap;
   font-size: 14px;
-  color: $primary;
+  color: #dccbb8;
+  background-color: $walnut;
 
   a:hover {
-    text-decoration: underline;
+    color: $honey_light;
   }
 }
-.payments {
-  margin: 0;
-  font-size: 12px;
-  line-height: 20px;
-  color: $th_color;
+.columns {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  box-sizing: border-box;
+  max-width: 1290px;
+  margin: 0 auto;
+  padding: 60px 20px 50px;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 19px;
+    font-weight: 700;
+    color: $white;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin: 0 0 12px;
+  }
+}
+.brand {
+  @include flex_box_custom(flex-start, center, 12px);
+  margin-bottom: 18px;
+  font-family: $display;
+  font-size: 25px;
+  font-weight: 700;
+  color: $white;
+}
+.columns .slogan {
+  font-weight: 600;
+  color: $honey_light;
+}
+.bottom {
+  @include flex_box_custom(space-between, center, 12px);
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  padding: 18px max(20px, calc((100% - 1250px) / 2));
+  font-size: 13px;
+  background-color: rgba(0, 0, 0, 0.25);
+
+  p {
+    margin: 0;
+  }
+}
+@media (max-width: 1000px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 40px;
+  }
 }

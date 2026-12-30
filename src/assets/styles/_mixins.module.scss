@@ -16,3 +16,10 @@
   align-items: $y;
   gap: $gap;
 }
+// Ảnh lấp đầy khung, phần thừa bị cắt
+@mixin cover_image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -6,7 +6,7 @@
   margin-top: 40px;
 }
 .pageBtn {
-  @include radius_common(3px);
+  @include radius_common(8px);
   min-width: 38px;
   height: 38px;
   border: 1px solid $border_color;
@@ -15,10 +15,11 @@
   cursor: pointer;
 
   &:hover {
-    border-color: $primary;
+    border-color: $brand;
   }
 }
 .activePage {
   color: $white;
-  background-color: $primary;
+  border-color: $brand;
+  background-color: $brand;
 }

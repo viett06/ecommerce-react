@@ -8,17 +8,17 @@ const getFieldErrors = (error) => {
 
 const getErrorMessage = (error) => {
   if (!error.response) {
-    return "Cannot reach the server. Please check your connection and try again.";
+    return "Không kết nối được máy chủ. Vui lòng kiểm tra mạng rồi thử lại.";
   }
   const { status, data } = error.response;
   if (typeof data?.message === "string" && data.message) return data.message;
 
   const fieldErrors = Object.values(getFieldErrors(error));
   if (fieldErrors.length > 0) return fieldErrors.join(". ");
-  if (status === 401) return "Your session has expired. Please sign in again.";
-  if (status === 403) return "You don't have permission to do this.";
-  if (status === 413) return "The file is too large.";
-  return "Something went wrong. Please try again later.";
+  if (status === 401) return "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
+  if (status === 403) return "Bạn không có quyền thực hiện việc này.";
+  if (status === 413) return "File quá lớn.";
+  return "Có lỗi xảy ra. Vui lòng thử lại sau.";
 };
 
 // Dùng với .catch(): không có dữ liệu thì trả về null thay vì lỗi. 400 là khi id trên URL không phải số

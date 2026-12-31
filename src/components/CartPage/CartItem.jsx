@@ -17,17 +17,17 @@ function CartItem({ item, disabled, onChangeQuantity, onRemove }) {
         <span>{formatPrice(unitPrice)}</span>
         {!item.available && (
           <span className={warning}>
-            {stockQuantity > 0 ? `Only ${stockQuantity} left` : "Sold out"}
+            {stockQuantity > 0 ? `Chỉ còn ${stockQuantity} sản phẩm` : "Hết hàng"}
           </span>
         )}
         <button
           type="button"
           className={clearBtn}
-          aria-label={`Remove ${productName}`}
+          aria-label={`Xóa ${productName}`}
           disabled={disabled}
           onClick={onRemove}
         >
-          Remove
+          Xóa
         </button>
       </div>
       <QuantityInput

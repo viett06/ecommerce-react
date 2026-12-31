@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useOutletContext, useSearchParams } from "react-router-dom";
+import { useLocation, useOutletContext, useSearchParams } from "react-router-dom";
 import { getBrands, searchProducts } from "@/apis/productsService.js";
 import { getErrorMessage } from "@/apis/errors.js";
 import Button from "@components/Button/Button.jsx";
@@ -7,18 +7,26 @@ import Message from "@components/Message/Message.jsx";
 import PageHero from "@components/PageHero/PageHero.jsx";
 import Pagination from "@components/Pagination/Pagination.jsx";
 import ProductList from "@components/ProductList/ProductList.jsx";
+import ActiveFilters from "./ActiveFilters.jsx";
 import Filters from "./Filters.jsx";
+import ShopBanner from "./ShopBanner.jsx";
 import { DEFAULT_SORT, FILTER_NAMES, SORT_OPTIONS } from "./constants.js";
 import styles from "./styles.module.scss";
 
 const PAGE_SIZE = 12;
+// Khách vừa lọc hay sắp xếp trên trang này, xem isBannerShown
+const FILTERING = { state: { isFiltering: true } };
 
 // Bộ lọc nằm trên URL, nên tải lại trang hay gửi link cho người khác vẫn giữ nguyên
 function ShopPage() {
-  const { container, content, intro, toolbar, sortSelect, loading } = styles;
+  const { container, content, intro, toolbar, sortBox, sortSelect, loading } = styles;
   const { categories } = useOutletContext();
+  const { state } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.toString();
+  // Đang lọc, sắp xếp hay sang trang khác thì dùng dải tiêu đề thấp, để thấy ngay kết quả.
+  // Bỏ hết bộ lọc cũng vậy, không để banner lớn hiện lại rồi đẩy sản phẩm xuống
+  const isBannerShown = query === "" && !state?.isFiltering;
   // result.query: kết quả này của bộ lọc nào, khác với URL nghĩa là đang tải
   const [result, setResult] = useState(null);
   const [brands, setBrands] = useState([]);
@@ -64,28 +72,38 @@ function ShopPage() {
       if (value) next.set(name, value);
       else next.delete(name);
     });
-    setSearchParams(next);
+    setSearchParams(next, FILTERING);
   };
+
+  const clearFilters = () => setSearchParams({}, FILTERING);
 
   const isLoading = result?.query !== query;
   const products = result?.data?.content ?? [];
   const total = result?.data?.totalElements ?? 0;
   const category = categories.find(({ id }) => String(id) === filters.categoryId);
+  // Nhiều trang thì ghi rõ đang xem sản phẩm thứ mấy
+  const from = (result?.data?.number ?? 0) * PAGE_SIZE + 1;
+  const countLabel =
+    total > PAGE_SIZE
+      ? `Hiển thị ${from}–${from + products.length - 1} trong ${total} sản phẩm`
+      : `Hiển thị ${total} sản phẩm`;
   const title = filters.keyword
     ? `Kết quả tìm “${filters.keyword}”`
     : (category?.name ?? "Tất cả sản phẩm");
 
   return (
     <>
-      <PageHero
-        key={title}
-        title={title}
-        parents={title === "Tất cả sản phẩm" ? [] : [{ label: "Sản phẩm", to: "/shop" }]}
-      />
+      {isBannerShown ? (
+        <ShopBanner title={title} />
+      ) : (
+        <PageHero
+          key={title}
+          title={title}
+          parents={title === "Tất cả sản phẩm" ? [] : [{ label: "Sản phẩm", to: "/shop" }]}
+        />
+      )}
       <main className={container}>
-        {/* key: bấm Back hay xóa bộ lọc thì các ô nhập cũng đổi theo URL */}
         <Filters
-          key={FILTER_NAMES.map((name) => filters[name]).join("|")}
           filters={filters}
           options={{ categories, brands }}
           onApply={updateParams}
@@ -95,20 +113,28 @@ function ShopPage() {
             <p className={intro}>{category.description}</p>
           )}
           <div className={toolbar}>
-            <span>{result?.data ? `${total} sản phẩm` : ""}</span>
-            <select
-              className={sortSelect}
-              aria-label="Sắp xếp sản phẩm"
-              value={sort}
-              onChange={(event) => updateParams({ sort: event.target.value })}
-            >
-              {SORT_OPTIONS.map(({ value, label }) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
+            <span aria-live="polite">{products.length > 0 ? countLabel : ""}</span>
+            <label className={sortBox}>
+              Sắp xếp theo:
+              <select
+                className={sortSelect}
+                value={sort}
+                onChange={(event) => updateParams({ sort: event.target.value })}
+              >
+                {SORT_OPTIONS.map(({ value, label }) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
+          <ActiveFilters
+            filters={filters}
+            category={category}
+            onApply={updateParams}
+            onClear={clearFilters}
+          />
 
           {!result && <Message title="Đang tải sản phẩm..." />}
           {result?.error && (
@@ -122,7 +148,7 @@ function ShopPage() {
               <Button
                 content="Xóa bộ lọc"
                 isPrimary={false}
-                onClick={() => setSearchParams({})}
+                onClick={clearFilters}
               />
             </Message>
           )}

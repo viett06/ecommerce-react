@@ -11,51 +11,209 @@
   padding: 36px 20px 80px;
 }
 .filterBox {
+  // Đứng yên dưới header (cao 70px) khi cuộn. Màn hình thấp quá thì cuộn riêng trong khung
+  position: sticky;
+  top: 86px;
   align-self: start;
-  border: 1px solid $border_color;
+  max-height: calc(100vh - 102px);
   border-radius: 8px;
-  background-color: $white;
-  box-shadow: $card_shadow;
+  background-color: $panel_bg;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 .toggleBtn {
   display: none;
 }
 .form {
+  padding: 4px 20px;
+}
+// Mỗi mục lọc cách nhau một đường kẻ mảnh
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 16px 0;
+  border: none;
+
+  & + & {
+    border-top: 1px solid $hairline;
+  }
+}
+.groupTitle {
+  float: left; // để legend nằm trong khung, dưới đường kẻ
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: $heading;
+
+  & + * {
+    clear: both;
+  }
+}
+.option {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 20px;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: $primary;
+  cursor: pointer;
+
+  &:hover {
+    color: $brand;
+  }
+  input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    accent-color: $brand;
+    cursor: pointer;
+  }
 }
 .intro {
   margin: 0 0 14px;
 }
 .priceRange {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: 1fr 1fr 38px;
+  align-items: end;
+  gap: 8px;
+
+  input {
+    padding-inline: 8px;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button {
+      display: none;
+    }
+  }
 }
-.checkbox {
-  @include flex_box_custom(flex-start, center, 8px);
+.priceBtn {
+  @include flex_box_custom(center, center, 0px);
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  color: $white;
+  background-color: $brand;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $brand_dark;
+  }
+}
+.priceError {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: $error_color;
+}
+// Nút gạt
+.switchRow {
+  @include flex_box_custom(space-between, center, 8px);
   font-size: 14px;
+  line-height: 20px;
   color: $primary;
+  cursor: pointer;
+
+  input {
+    position: relative;
+    flex-shrink: 0;
+    width: 36px;
+    height: 20px;
+    margin: 0;
+    border-radius: 999px;
+    background-color: #b9aa9b;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 200ms;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: $white;
+      transition: transform 200ms;
+    }
+    &:checked {
+      background-color: $brand;
+
+      &::before {
+        transform: translateX(16px);
+      }
+    }
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 2px;
+    }
+  }
 }
 .content {
   min-width: 0;
 }
 .toolbar {
   @include flex_box_custom(space-between, center, 12px);
-  margin-bottom: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
   font-size: 14px;
   color: $th_color;
+}
+.sortBox {
+  @include flex_box_custom(flex-start, center, 10px);
 }
 .sortSelect {
   @include radius_common(8px);
   height: 40px;
-  padding: 0 10px;
+  padding: 0 36px 0 14px;
   border: 1px solid $border_color;
-  background-color: $white;
+  background: $white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2342210f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
   font-size: 14px;
   color: $primary;
+  appearance: none;
+  cursor: pointer;
+}
+// Thẻ của các bộ lọc đang dùng
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.chip,
+.clearBtn {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid $hairline;
+  border-radius: 999px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: $heading;
+  background-color: $panel_bg;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $brand;
+    color: $brand;
+  }
+  span {
+    margin-left: 4px;
+    font-size: 16px;
+    line-height: 1;
+  }
+}
+.clearBtn {
+  border-color: transparent;
+  text-decoration: underline;
+  background: none;
 }
 .loading {
   opacity: 0.5;
@@ -68,7 +226,9 @@
     padding: 20px 16px 60px;
   }
   .filterBox {
+    position: static;
     align-self: stretch;
+    max-height: none;
   }
   .toggleBtn {
     @include flex_box_custom(space-between, center, 12px);
@@ -82,7 +242,7 @@
     cursor: pointer;
   }
   .form {
-    padding-top: 6px;
+    padding: 0 18px;
   }
   .closedForm {
     display: none;

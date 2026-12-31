@@ -11,7 +11,7 @@ const SUPPORT_LINKS = [
 ];
 
 function Footer({ categories }) {
-  const { container, columns, brand, slogan, bottom } = styles;
+  const { container, columns, brand, slogan, contact } = styles;
   return (
     <footer>
       <div className={container}>
@@ -50,29 +50,23 @@ function Footer({ categories }) {
               ))}
             </ul>
           </div>
-          <div>
+          <div id="lien-he" className={contact}>
             <h2>Liên hệ</h2>
             <ul>
               <li>
                 Hotline: <a href={SITE.hotlineUrl}>{SITE.hotline}</a>
               </li>
               <li>
+                Zalo:{" "}
                 <a href={SITE.zaloUrl} target="_blank" rel="noreferrer">
-                  Nhắn Zalo
+                  {SITE.hotline}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                Gmail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               </li>
-              <li>{SITE.address}</li>
             </ul>
           </div>
-        </div>
-        <div className={bottom}>
-          <p>
-            © {new Date().getFullYear()} {SITE.name}
-          </p>
-          <p>Thanh toán: COD · Chuyển khoản VietQR · VNPay · MoMo</p>
         </div>
       </div>
     </footer>

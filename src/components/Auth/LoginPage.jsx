@@ -59,21 +59,21 @@ function LoginPage() {
   if (!session) {
     return (
       <AuthCard
-        title="Sign in"
+        title="Đăng nhập"
         error={errorMessage}
         onSubmit={handleLogin}
         footer={
           <>
-            <Link to="/forgot-password">Forgot your password?</Link>
+            <Link to="/forgot-password">Quên mật khẩu?</Link>
             <Link to="/register" state={location.state}>
-              Create an account
+              Tạo tài khoản
             </Link>
           </>
         }
       >
         <FormField
           key="username"
-          label="Username"
+          label="Tên đăng nhập"
           name="username"
           autoComplete="username"
           defaultValue={location.state?.username}
@@ -83,7 +83,7 @@ function LoginPage() {
         />
         <FormField
           key="password"
-          label="Password"
+          label="Mật khẩu"
           name="password"
           type="password"
           autoComplete="current-password"
@@ -91,7 +91,7 @@ function LoginPage() {
           required
         />
         <Button
-          content={isSubmitting ? "Signing in..." : "Sign in"}
+          content={isSubmitting ? "Đang đăng nhập..." : "Đăng nhập"}
           type="submit"
           isFullWidth
           disabled={isSubmitting}
@@ -102,15 +102,15 @@ function LoginPage() {
 
   const footer = (
     <button type="button" className={styles.linkBtn} onClick={restart}>
-      Use another account
+      Dùng tài khoản khác
     </button>
   );
 
   if (!sentTo) {
     return (
       <AuthCard
-        title="Verify it's you"
-        description="How would you like to receive your code?"
+        title="Xác minh tài khoản"
+        description="Bạn muốn nhận mã bằng cách nào?"
         error={errorMessage}
         onSubmit={() => {}}
         footer={footer}
@@ -126,8 +126,8 @@ function LoginPage() {
 
   return (
     <AuthCard
-      title="Enter your code"
-      description={`We sent a code to your ${sentTo === "SMS" ? "phone" : "email"}. It expires in 5 minutes.`}
+      title="Nhập mã xác nhận"
+      description={`Mã đã được gửi tới ${sentTo === "SMS" ? "điện thoại" : "email"} của bạn và có hiệu lực trong 5 phút.`}
       error={errorMessage}
       onSubmit={({ otpCode }) => run(() => verifyLoginOtp(session.token, otpCode))}
       footer={
@@ -138,7 +138,7 @@ function LoginPage() {
             disabled={isSubmitting}
             onClick={handleResend}
           >
-            Send a new code
+            Gửi lại mã
           </button>
           {footer}
         </>
@@ -146,7 +146,7 @@ function LoginPage() {
     >
       <OtpField />
       <Button
-        content={isSubmitting ? "Please wait..." : "Verify"}
+        content={isSubmitting ? "Đang xử lý..." : "Xác nhận"}
         type="submit"
         isFullWidth
         disabled={isSubmitting}

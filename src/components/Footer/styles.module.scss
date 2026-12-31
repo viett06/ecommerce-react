@@ -52,16 +52,20 @@
   font-weight: 600;
   color: $honey_light;
 }
-.bottom {
-  @include flex_box_custom(space-between, center, 12px);
-  flex-wrap: wrap;
-  box-sizing: border-box;
-  padding: 18px max(20px, calc((100% - 1250px) / 2));
-  font-size: 13px;
-  background-color: rgba(0, 0, 0, 0.25);
-
-  p {
-    margin: 0;
+// Chừa chỗ cho header dính khi cuộn từ nút "Nhận tư vấn" trên banner
+.contact {
+  scroll-margin-top: 90px;
+}
+// Chừa chỗ cho các nút liên hệ tròn ở góc phải, không để chúng che cột Liên hệ
+@media (max-width: 1430px) {
+  .columns {
+    padding-right: 90px;
+  }
+}
+@media (max-width: 1100px) {
+  .columns {
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+    column-gap: 24px;
   }
 }
 @media (max-width: 1000px) {
@@ -74,5 +78,9 @@
     grid-template-columns: 1fr;
     gap: 32px;
     padding-top: 40px;
+    padding-right: 20px;
+  }
+  .contact {
+    scroll-margin-top: 140px;
   }
 }

@@ -9,7 +9,7 @@ function RequireAuth({ adminOnly = false }) {
 
   if (!user) return <Navigate to="/login" state={{ from: location }} replace />;
   if (adminOnly && !isAdmin) {
-    return <Message title="This page is for administrators only" />;
+    return <Message title="Trang này chỉ dành cho quản trị viên" />;
   }
   return <Outlet />;
 }

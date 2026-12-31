@@ -17,7 +17,7 @@ function CheckoutPage() {
   const quantity = Math.max(1, Number.parseInt(searchParams.get("quantity"), 10) || 1);
   const profile = useProfile();
 
-  if (profile === undefined) return <Message title="Loading..." />;
+  if (profile === undefined) return <Message title="Đang tải..." />;
   return productId ? (
     <DirectCheckout productId={productId} quantity={quantity} profile={profile} />
   ) : (
@@ -47,21 +47,21 @@ function CartCheckout({ profile }) {
   const [placingCart, setPlacingCart] = useState(null);
   const { items, totalAmount } = placingCart ?? cart;
 
-  if (isLoading) return <Message title="Loading your cart..." />;
+  if (isLoading) return <Message title="Đang tải giỏ hàng..." />;
   if (error) {
-    return <Message title="Cannot load your cart" description={getErrorMessage(error)} />;
+    return <Message title="Không tải được giỏ hàng" description={getErrorMessage(error)} />;
   }
   if (items.length === 0) {
     return (
-      <Message title="Your cart is empty">
-        <Button content="Go to Shop" to="/shop" />
+      <Message title="Giỏ hàng đang trống">
+        <Button content="Xem sản phẩm" to="/shop" />
       </Message>
     );
   }
   if (!placingCart && items.some((item) => !item.available)) {
     return (
-      <Message title="Some products in your cart don't have enough stock">
-        <Button content="Back to cart" to="/cart" />
+      <Message title="Trong giỏ có sản phẩm không đủ hàng">
+        <Button content="Quay lại giỏ hàng" to="/cart" />
       </Message>
     );
   }
@@ -109,13 +109,13 @@ function DirectCheckout({ productId, quantity, profile }) {
   }, [productId]);
 
   if (error) {
-    return <Message title="Cannot load this product" description={getErrorMessage(error)} />;
+    return <Message title="Không tải được sản phẩm" description={getErrorMessage(error)} />;
   }
-  if (product === undefined) return <Message title="Loading..." />;
+  if (product === undefined) return <Message title="Đang tải..." />;
   if (product === null) {
     return (
-      <Message title="Product not found">
-        <Button content="Go to Shop" to="/shop" />
+      <Message title="Không tìm thấy sản phẩm này">
+        <Button content="Xem sản phẩm" to="/shop" />
       </Message>
     );
   }

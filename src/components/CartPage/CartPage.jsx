@@ -29,18 +29,18 @@ function CartPage() {
     }
   };
 
-  if (isLoading) return <Message title="Loading your cart..." />;
+  if (isLoading) return <Message title="Đang tải giỏ hàng..." />;
   if (error) {
     return (
-      <Message title="Cannot load your cart" description={getErrorMessage(error)}>
-        <Button content="Try again" onClick={refresh} />
+      <Message title="Không tải được giỏ hàng" description={getErrorMessage(error)}>
+        <Button content="Thử lại" onClick={refresh} />
       </Message>
     );
   }
   if (cart.items.length === 0) {
     return (
-      <Message title="Your cart is empty">
-        <Button content="Go to Shop" to="/shop" />
+      <Message title="Giỏ hàng đang trống">
+        <Button content="Xem sản phẩm" to="/shop" />
       </Message>
     );
   }
@@ -48,7 +48,7 @@ function CartPage() {
   const canCheckout = cart.items.every((item) => item.available);
   return (
     <MainLayout>
-      <PageTitle>Your cart</PageTitle>
+      <PageTitle>Giỏ hàng</PageTitle>
       <div className={container}>
         <div>
           <ul className={list}>
@@ -70,25 +70,25 @@ function CartPage() {
             disabled={isUpdating}
             onClick={() => change(clear)}
           >
-            Remove all
+            Xóa tất cả
           </button>
         </div>
         <aside className={summary}>
           <div className={row}>
-            <span>Items</span>
+            <span>Số lượng</span>
             <span>{cart.totalQuantity}</span>
           </div>
           <div className={row}>
-            <span>Total</span>
+            <span>Tổng cộng</span>
             <strong>{formatPrice(cart.totalAmount)}</strong>
           </div>
-          <p className={note}>Shipping is calculated at checkout.</p>
+          <p className={note}>Phí giao hàng được tính khi đặt hàng.</p>
           {canCheckout ? (
-            <Button content="Checkout" to="/checkout" isFullWidth />
+            <Button content="Đặt hàng" to="/checkout" isFullWidth />
           ) : (
             <p className={warning}>
-              Some products don&apos;t have enough stock. Please reduce the quantity or
-              remove them to continue.
+              Có sản phẩm không đủ hàng. Vui lòng giảm số lượng hoặc xóa khỏi giỏ để tiếp
+              tục.
             </p>
           )}
         </aside>

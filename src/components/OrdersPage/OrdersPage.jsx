@@ -1,39 +1,40 @@
 import { useSearchParams } from "react-router-dom";
 import { getOrders } from "@/apis/ordersService.js";
+import AccountPanel from "@components/AccountPage/AccountPanel.jsx";
 import Button from "@components/Button/Button.jsx";
-import MainLayout from "@components/Layout/Layout.jsx";
 import Message from "@components/Message/Message.jsx";
-import PageTitle from "@components/PageTitle/PageTitle.jsx";
 import Notice from "./Notice.jsx";
 import OrderList from "./OrderList.jsx";
+import styles from "./styles.module.scss";
 
 function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Math.max(1, Number.parseInt(searchParams.get("page"), 10) || 1);
 
   return (
-    <MainLayout>
-      <PageTitle>My orders</PageTitle>
+    <AccountPanel title="Đơn hàng của tôi">
       {/* Backend chuyển về đây khi không xác minh được kết quả của cổng thanh toán */}
       {searchParams.get("payment_status") === "invalid" && (
         <Notice type="error">
-          We couldn&apos;t verify the payment result. If you were charged, please contact
-          the shop.
+          Chưa xác minh được kết quả thanh toán. Nếu bạn đã bị trừ tiền, vui lòng liên hệ
+          cửa hàng.
         </Notice>
       )}
-      <OrderList
-        key={page}
-        fetchOrders={getOrders}
-        page={page}
-        basePath="/orders"
-        empty={
-          <Message title="No orders yet" description="Orders you place will appear here.">
-            <Button content="Go to Shop" to="/shop" />
-          </Message>
-        }
-        onPageChange={(nextPage) => setSearchParams({ page: String(nextPage) })}
-      />
-    </MainLayout>
+      <div className={styles.framed}>
+        <OrderList
+          key={page}
+          fetchOrders={getOrders}
+          page={page}
+          basePath="/orders"
+          empty={
+            <Message title="Bạn chưa có đơn hàng nào" description="Đơn bạn đặt sẽ hiện ở đây.">
+              <Button content="Xem sản phẩm" to="/shop" />
+            </Message>
+          }
+          onPageChange={(nextPage) => setSearchParams({ page: String(nextPage) })}
+        />
+      </div>
+    </AccountPanel>
   );
 }
 

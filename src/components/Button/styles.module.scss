@@ -55,6 +55,24 @@
   }
 }
 
+// Nút phụ đặt trên ảnh tối
+.ghostBtn {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: $white;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+}
+
 .fullWidth {
   width: 100%;
+}
+
+.small {
+  height: 38px;
+  padding: 0 14px;
+  border-width: 1px;
+  font-size: 14px;
 }

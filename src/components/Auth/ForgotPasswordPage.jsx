@@ -7,13 +7,16 @@ import {
 } from "@/apis/authService.js";
 import Button from "@components/Button/Button.jsx";
 import FormField from "@components/FormField/FormField.jsx";
+import useAuth from "@components/hooks/useAuth.js";
 import useSubmit from "@components/hooks/useSubmit.js";
 import { useToast } from "@/contexts/ToastContext.js";
 import AuthCard from "./AuthCard.jsx";
 import OtpField from "./OtpField.jsx";
 import OtpMethodButtons from "./OtpMethodButtons.jsx";
 
+// Khách đã đăng nhập cũng vào đây từ trang tài khoản để đổi mật khẩu
 function ForgotPasswordPage() {
+  const { user } = useAuth();
   const navigate = useNavigate();
   const showToast = useToast();
   const { run, isSubmitting, errorMessage } = useSubmit();
@@ -39,17 +42,21 @@ function ForgotPasswordPage() {
       completePasswordReset({ sessionToken: session.token, otpCode, newPassword })
     );
     if (!isDone) return;
-    showToast("Password changed. Please sign in.");
+    showToast("Đã đổi mật khẩu. Mời bạn đăng nhập lại.");
     navigate("/login");
   };
 
-  const footer = <Link to="/login">Back to sign in</Link>;
+  const footer = user ? (
+    <Link to="/account">Quay lại tài khoản</Link>
+  ) : (
+    <Link to="/login">Quay lại đăng nhập</Link>
+  );
 
   if (!session) {
     return (
       <AuthCard
-        title="Reset your password"
-        description="Enter the email of your account and we will send you a code."
+        title={user ? "Đổi mật khẩu" : "Đặt lại mật khẩu"}
+        description="Nhập email của tài khoản để nhận mã xác nhận."
         error={errorMessage}
         onSubmit={handleStart}
         footer={footer}
@@ -60,10 +67,11 @@ function ForgotPasswordPage() {
           name="email"
           type="email"
           autoComplete="email"
+          defaultValue={user?.email}
           required
         />
         <Button
-          content={isSubmitting ? "Please wait..." : "Continue"}
+          content={isSubmitting ? "Đang xử lý..." : "Tiếp tục"}
           type="submit"
           isFullWidth
           disabled={isSubmitting}
@@ -75,8 +83,8 @@ function ForgotPasswordPage() {
   if (!sentTo) {
     return (
       <AuthCard
-        title="Verify it's you"
-        description="How would you like to receive your code?"
+        title="Xác minh tài khoản"
+        description="Bạn muốn nhận mã bằng cách nào?"
         error={errorMessage}
         onSubmit={() => {}}
         footer={footer}
@@ -92,8 +100,8 @@ function ForgotPasswordPage() {
 
   return (
     <AuthCard
-      title="Choose a new password"
-      description={`We sent a code to your ${sentTo === "SMS" ? "phone" : "email"}. It expires in 5 minutes.`}
+      title="Đặt mật khẩu mới"
+      description={`Mã đã được gửi tới ${sentTo === "SMS" ? "điện thoại" : "email"} của bạn và có hiệu lực trong 5 phút.`}
       error={errorMessage}
       onSubmit={handleComplete}
       footer={footer}
@@ -101,17 +109,17 @@ function ForgotPasswordPage() {
       <OtpField key="otp" />
       <FormField
         key="newPassword"
-        label="New password"
+        label="Mật khẩu mới"
         name="newPassword"
         type="password"
         autoComplete="new-password"
         minLength={8}
         maxLength={72}
-        hint="At least 8 characters"
+        hint="Ít nhất 8 ký tự"
         required
       />
       <Button
-        content={isSubmitting ? "Please wait..." : "Change password"}
+        content={isSubmitting ? "Đang xử lý..." : "Đổi mật khẩu"}
         type="submit"
         isFullWidth
         disabled={isSubmitting}

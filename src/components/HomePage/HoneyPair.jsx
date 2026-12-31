@@ -10,7 +10,9 @@ function HoneyPair() {
     <section id="hai-dong-mat" className={pair} aria-label="Hai dòng mật Kyrgyzstan">
       {HONEY_PAIR.map(({ name, kyrgyzName, image, summary, facts, action }, index) => (
         <div key={name} className={classNames(panel, { [dark]: index === 1 })}>
-          <img className={panelImage} src={image} alt="" loading="lazy" />
+          <div className={panelImage}>
+            <img src={image} alt="" loading="lazy" />
+          </div>
           <div className={panelBody}>
             <p className={localName} lang="ky">
               {kyrgyzName}

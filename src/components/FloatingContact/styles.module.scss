@@ -1,60 +1,119 @@
 @import "@styles/_variables.module.scss";
 @import "@styles/_mixins.module.scss";
 
+$size: 43px;
+$ripple_color: #d4796b; // đỏ gạch nhạt, thấy được trên cả ảnh tối lẫn nền trắng
+$ring_cycle: 5s; // rung khoảng 1,4 giây rồi nghỉ tới hết chu kỳ
+
 .container {
   position: fixed;
-  right: 20px;
-  bottom: 90px;
   z-index: 15;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
 
   a {
-    @include flex_box_custom(center, center, 8px);
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
     font-size: 14px;
     font-weight: 600;
-    color: $white;
-    background-color: $brand;
-    box-shadow: 0 0 0 3px $white, 0 6px 16px rgba(66, 33, 15, 0.3);
-
-    &:hover {
-      background-color: $brand_dark;
-    }
   }
 }
-.container .zalo {
-  font-size: 13px;
-}
-.text,
-.container .mobileOnly {
-  display: none;
+.icon {
+  @include flex_box_custom(center, center, 0px);
 }
 
+// Máy tính
+@media (min-width: 700.02px) {
+  .container {
+    right: 20px;
+    bottom: 90px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none; // khoảng trống cạnh nút không được chặn bấm vào trang
+
+    a {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0fr $size;
+      justify-content: end;
+      align-items: center;
+      height: $size;
+      border-radius: 999px;
+      color: $white;
+      background-color: $brand;
+      box-shadow:
+        0 0 0 2px $white,
+        0 1px 4px rgba(66, 33, 15, 0.2),
+        0 5px 16px rgba(66, 33, 15, 0.24);
+      transform-origin: right center;
+      pointer-events: auto;
+      transition:
+        grid-template-columns 300ms ease,
+        transform 300ms ease,
+        background-color 300ms ease,
+        box-shadow 300ms ease;
+
+      @include hovered {
+        grid-template-columns: 1fr $size;
+        background-color: $brand_dark;
+        box-shadow:
+          0 0 0 2px $white,
+          0 2px 6px rgba(66, 33, 15, 0.26),
+          0 10px 26px rgba(66, 33, 15, 0.36);
+        transform: scale(1.1);
+
+        .label {
+          opacity: 1;
+        }
+      }
+    }
+    .zalo {
+      font-size: 12px;
+    }
+    .mobileOnly {
+      display: none;
+    }
+  }
+  .label {
+    min-width: 0;
+    text-indent: 16px; // lề trái của chữ. Dùng padding thì nút không thu lại thành hình tròn được
+    white-space: nowrap;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity 300ms ease;
+  }
+  .zalo .label {
+    margin-right: -5px; // kéo chữ "Chat" lại gần chữ "Zalo" cho liền một cụm
+  }
+  .text {
+    display: none;
+  }
+  // Sóng lan ra từ nút gọi. Chỉ một nút có sóng để không bị rối
+  .phone::before,
+  .phone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 2px solid $ripple_color;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+// Điện thoại
 @media (max-width: 700px) {
   .container {
     right: 0;
     bottom: 0;
     left: 0;
-    flex-direction: row;
-    gap: 0;
     background-color: $white;
     box-shadow: 0 -4px 16px rgba(66, 33, 15, 0.12);
 
-    a,
-    .mobileOnly {
+    a {
       @include flex_box_custom(center, center, 8px);
       flex: 1;
-      width: auto;
       height: 56px;
-      border-radius: 0;
-      font-size: 14px;
       color: $heading;
-      background: none;
-      box-shadow: none;
 
       &:hover {
         background-color: $gray_bg;
@@ -64,7 +123,69 @@
       display: none;
     }
   }
-  .text {
-    display: inline;
+  .label {
+    display: none;
+  }
+}
+
+// Chuyển động khi đứng yên: chuông rung và sóng lan cùng nhịp, dừng lại khi khách rê chuột vào cụm nút
+@media (prefers-reduced-motion: no-preference) {
+  .phone .icon svg {
+    animation: ring $ring_cycle 2s infinite;
+  }
+  .phone::before {
+    animation: ripple $ring_cycle 2s ease-out infinite;
+  }
+  .phone::after {
+    animation: ripple $ring_cycle 2.5s ease-out infinite;
+  }
+  .container:has(a:hover, a:focus-visible) .phone {
+    &::before,
+    &::after,
+    .icon svg {
+      animation: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .container a,
+  .label {
+    transition: none;
+  }
+}
+@keyframes ring {
+  0%,
+  28%,
+  100% {
+    transform: rotate(0);
+  }
+  4% {
+    transform: rotate(-14deg);
+  }
+  8% {
+    transform: rotate(14deg);
+  }
+  12% {
+    transform: rotate(-12deg);
+  }
+  16% {
+    transform: rotate(12deg);
+  }
+  20% {
+    transform: rotate(-7deg);
+  }
+  24% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes ripple {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
   }
 }

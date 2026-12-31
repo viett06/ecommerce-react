@@ -17,29 +17,29 @@ function ShipmentForm({ shipment, isSubmitting, onSubmit }) {
 
   return (
     <form className={form} onSubmit={handleSubmit}>
-      <h2>Shipment</h2>
+      <h2>Giao hàng</h2>
       <div className={columns}>
         <FormField
-          label="Carrier"
+          label="Đơn vị vận chuyển"
           name="carrier"
           maxLength={100}
           defaultValue={shipment.carrier ?? ""}
         />
         <FormField
-          label="Tracking number"
+          label="Mã vận đơn"
           name="trackingNumber"
           maxLength={50}
           defaultValue={shipment.trackingNumber ?? ""}
         />
       </div>
       <FormField
-        label="Expected by"
+        label="Dự kiến giao"
         name="estimatedDelivery"
         type="date"
         defaultValue={shipment.estimatedDelivery ?? ""}
-        hint="The customer can see all of this"
+        hint="Khách hàng xem được các thông tin này"
       />
-      <Button content="Save shipment" type="submit" disabled={isSubmitting} />
+      <Button content="Lưu thông tin giao hàng" type="submit" disabled={isSubmitting} />
     </form>
   );
 }

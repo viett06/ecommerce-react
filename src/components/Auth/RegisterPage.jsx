@@ -25,24 +25,24 @@ function RegisterPage() {
 
     const isDone = await run(() => register(values));
     if (!isDone) return;
-    showToast("Account created. Please sign in.");
+    showToast("Đã tạo tài khoản. Mời bạn đăng nhập.");
     navigate("/login", { state: { ...location.state, username: values.username } });
   };
 
   const hasFieldErrors = Object.keys(fieldErrors).length > 0;
   return (
     <AuthCard
-      title="Create an account"
+      title="Tạo tài khoản"
       error={hasFieldErrors ? null : errorMessage}
       onSubmit={handleSubmit}
       footer={
         <Link to="/login" state={location.state}>
-          Already have an account? Sign in
+          Đã có tài khoản? Đăng nhập
         </Link>
       }
     >
       <FormField
-        label="Username"
+        label="Tên đăng nhập"
         name="username"
         autoComplete="username"
         minLength={3}
@@ -57,37 +57,37 @@ function RegisterPage() {
         autoComplete="email"
         maxLength={100}
         required
-        hint="Your sign-in codes will be sent here"
+        hint="Mã đăng nhập sẽ được gửi tới đây"
         error={fieldErrors.email}
       />
       <FormField
-        label="Password"
+        label="Mật khẩu"
         name="password"
         type="password"
         autoComplete="new-password"
         minLength={8}
         maxLength={72}
         required
-        hint="At least 8 characters"
+        hint="Ít nhất 8 ký tự"
         error={fieldErrors.password}
       />
       <FormField
-        label="Confirm password"
+        label="Nhập lại mật khẩu"
         name="confirmPassword"
         type="password"
         autoComplete="new-password"
         required
-        error={isMismatch ? "Passwords do not match" : fieldErrors.passwordMatch}
+        error={isMismatch ? "Hai mật khẩu không giống nhau" : fieldErrors.passwordMatch}
       />
       <FormField
-        label="Full name (optional)"
+        label="Họ và tên (không bắt buộc)"
         name="fullName"
         autoComplete="name"
         maxLength={100}
         error={fieldErrors.fullName}
       />
       <FormField
-        label="Phone number (optional)"
+        label="Số điện thoại (không bắt buộc)"
         name="phoneNumber"
         type="tel"
         autoComplete="tel"
@@ -95,13 +95,13 @@ function RegisterPage() {
         error={fieldErrors.phoneNumber}
       />
       <FormField
-        label="Address (optional)"
+        label="Địa chỉ (không bắt buộc)"
         name="address"
         autoComplete="street-address"
         error={fieldErrors.address}
       />
       <Button
-        content={isSubmitting ? "Creating..." : "Create account"}
+        content={isSubmitting ? "Đang tạo..." : "Tạo tài khoản"}
         type="submit"
         isFullWidth
         disabled={isSubmitting}

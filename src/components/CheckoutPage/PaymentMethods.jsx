@@ -5,7 +5,7 @@ function PaymentMethods({ defaultValue = "COD" }) {
   const { methods, method, methodText } = styles;
   return (
     <fieldset className={methods}>
-      <legend>Payment method</legend>
+      <legend>Cách thanh toán</legend>
       {PAYMENT_METHODS.map(({ value, label, description }) => (
         <label key={value} className={method}>
           <input

@@ -42,17 +42,17 @@ function CheckoutForm({ profile, items, subtotal, onPlaceOrder }) {
   // Mất kết nối giữa chừng thì không biết đơn đã được tạo hay chưa
   const message =
     error && !error.response
-      ? "We couldn't confirm your order because the connection was lost. It may have been placed already, so please contact the shop before ordering again."
+      ? "Mất kết nối nên chưa rõ đơn đã được tạo hay chưa. Bạn hãy xem mục Đơn hàng của tôi hoặc liên hệ cửa hàng trước khi đặt lại."
       : errorMessage;
 
   return (
     <MainLayout>
-      <PageTitle>Checkout</PageTitle>
+      <PageTitle>Đặt hàng</PageTitle>
       <form className={container} onSubmit={handleSubmit}>
         <div className={form}>
           <div className={columns}>
             <FormField
-              label="Recipient's name"
+              label="Tên người nhận"
               name="fullName"
               autoComplete="name"
               maxLength={100}
@@ -61,26 +61,26 @@ function CheckoutForm({ profile, items, subtotal, onPlaceOrder }) {
               required
             />
             <FormField
-              label="Phone number"
+              label="Số điện thoại"
               name="phoneNumber"
               type="tel"
               autoComplete="tel"
               defaultValue={profile?.phoneNumber ?? ""}
               pattern="[+]?[0-9 .\-]{8,20}"
-              title="A phone number, for example 0912345678"
+              title="Số điện thoại, ví dụ 0912345678"
               required
             />
           </div>
           <FormField
-            label="Shipping address"
+            label="Địa chỉ giao hàng"
             name="address"
             autoComplete="street-address"
             defaultValue={profile?.address ?? ""}
             pattern=".*\S.*"
             required
           />
-          <FormField label="Billing address (if different)" name="billingAddress" />
-          <FormField label="Notes (optional)" name="notes" as="textarea" />
+          <FormField label="Địa chỉ hóa đơn (nếu khác)" name="billingAddress" />
+          <FormField label="Ghi chú (không bắt buộc)" name="notes" as="textarea" />
           {shipping.options && (
             <ShippingMethods
               options={shipping.options}
@@ -91,9 +91,9 @@ function CheckoutForm({ profile, items, subtotal, onPlaceOrder }) {
           {shipping.error && (
             <div className={shippingError} role="alert">
               <p className={errors}>
-                Cannot load the shipping fee. {getErrorMessage(shipping.error)}
+                Không tải được phí giao hàng. {getErrorMessage(shipping.error)}
               </p>
-              <Button content="Try again" isPrimary={false} onClick={shipping.retry} />
+              <Button content="Thử lại" isPrimary={false} onClick={shipping.retry} />
             </div>
           )}
           <PaymentMethods />
@@ -111,21 +111,21 @@ function CheckoutForm({ profile, items, subtotal, onPlaceOrder }) {
             ))}
           </ul>
           <div className={row}>
-            <span>Subtotal</span>
+            <span>Tiền hàng</span>
             <span>{formatPrice(subtotal)}</span>
           </div>
           <div className={row}>
-            <span>Shipping</span>
+            <span>Phí giao hàng</span>
             <span>
               {shippingFee === undefined
                 ? "..."
                 : shippingFee > 0
                   ? formatPrice(shippingFee)
-                  : "Free"}
+                  : "Miễn phí"}
             </span>
           </div>
           <div className={row}>
-            <span>Total</span>
+            <span>Tổng cộng</span>
             <strong>{formatPrice(subtotal + (shippingFee ?? 0))}</strong>
           </div>
           {message && (
@@ -134,7 +134,7 @@ function CheckoutForm({ profile, items, subtotal, onPlaceOrder }) {
             </p>
           )}
           <Button
-            content={isSubmitting ? "Placing order..." : "Place order"}
+            content={isSubmitting ? "Đang đặt hàng..." : "Đặt hàng"}
             type="submit"
             isFullWidth
             disabled={isSubmitting || shippingFee === undefined}

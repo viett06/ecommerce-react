@@ -43,7 +43,7 @@ function AdminProductsPage() {
   };
 
   return (
-    <AdminLayout title="Products">
+    <AdminLayout title="Sản phẩm">
       <div className={styles.container} ref={formsRef}>
         <ProductForm
           key={editing?.id ?? "new"}
@@ -55,7 +55,7 @@ function AdminProductsPage() {
         />
         <CategoryForm onCreated={loadCategories} />
       </div>
-      <h2 className={styles.listTitle}>All products</h2>
+      <h2 className={styles.listTitle}>Tất cả sản phẩm</h2>
       <AdminProductList version={version} onEdit={handleEdit} onDeleted={handleDeleted} />
     </AdminLayout>
   );

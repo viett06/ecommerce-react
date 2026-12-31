@@ -28,23 +28,23 @@ const getPaymentNotice = (returnedStatus, order) => {
     if (isCancelled) {
       return {
         type: "error",
-        text: "This order was already cancelled when your payment arrived. Please contact the shop for a refund.",
+        text: "Đơn đã bị hủy trước khi tiền của bạn đến. Vui lòng liên hệ cửa hàng để được hoàn tiền.",
       };
     }
     return isUnpaid
-      ? { type: "info", text: "Thank you! We are waiting for the payment provider to confirm your payment." }
-      : { type: "success", text: "Payment received. Thank you!" };
+      ? { type: "info", text: "Cảm ơn bạn! Chúng tôi đang chờ cổng thanh toán xác nhận." }
+      : { type: "success", text: "Đã nhận được thanh toán. Cảm ơn bạn!" };
   }
   if (returnedStatus === "failed" && (isCancelled || isUnpaid)) {
     return {
       type: "error",
       text: isCancelled
-        ? "The payment did not go through, so this order was cancelled. You can order again."
-        : "The payment did not go through.",
+        ? "Thanh toán không thành công nên đơn đã bị hủy. Bạn có thể đặt lại."
+        : "Thanh toán không thành công.",
     };
   }
   if (returnedStatus === "pending" && isUnpaid && !isCancelled) {
-    return { type: "info", text: "Your payment is being reviewed by the payment provider." };
+    return { type: "info", text: "Cổng thanh toán đang kiểm tra khoản thanh toán của bạn." };
   }
   return null;
 };
@@ -92,12 +92,12 @@ function OrderLoader({ orderId }) {
     );
   }
   if (error) {
-    return <Message title="Cannot load this order" description={getErrorMessage(error)} />;
+    return <Message title="Không tải được đơn hàng" description={getErrorMessage(error)} />;
   }
-  if (order === undefined) return <Message title="Loading your order..." />;
+  if (order === undefined) return <Message title="Đang tải đơn hàng..." />;
   return (
-    <Message title="Order not found" description="It may belong to another account.">
-      <Button content="My orders" to="/orders" />
+    <Message title="Không tìm thấy đơn hàng" description="Có thể đơn này thuộc tài khoản khác.">
+      <Button content="Đơn hàng của tôi" to="/orders" />
     </Message>
   );
 }
@@ -139,20 +139,20 @@ function OrderContent({ order, returnedStatus, onChanged }) {
 
   const qrCode = isUnpaid && payment.paymentMethod === "BANK_TRANSFER" && payment.url && (
     <figure className={qr}>
-      <img src={payment.url} alt="VietQR code for this order" />
+      <img src={payment.url} alt="Mã VietQR của đơn hàng này" />
       <figcaption>
-        Scan with your banking app. Keep the transfer note {order.orderNumber} so we can
-        find your payment.
+        Quét bằng ứng dụng ngân hàng. Giữ nguyên nội dung chuyển khoản {order.orderNumber}{" "}
+        để cửa hàng nhận ra khoản tiền của bạn.
       </figcaption>
     </figure>
   );
 
   return (
     <MainLayout>
-      <PageTitle>Order {order.orderNumber}</PageTitle>
+      <PageTitle>Đơn hàng {order.orderNumber}</PageTitle>
       {notice && <Notice type={notice.type}>{notice.text}</Notice>}
       {location.state?.placed && isPending && (
-        <Notice type="success">Your order has been placed. Thank you!</Notice>
+        <Notice type="success">Đặt hàng thành công. Cảm ơn bạn!</Notice>
       )}
       {errorMessage && <Notice type="error">{errorMessage}</Notice>}
 
@@ -160,20 +160,20 @@ function OrderContent({ order, returnedStatus, onChanged }) {
         <div className={actions}>
           {canPayOnline && (
             <Button
-              content={`Pay with ${getPaymentMethodLabel(payment.paymentMethod)}`}
+              content={`Thanh toán bằng ${getPaymentMethodLabel(payment.paymentMethod)}`}
               disabled={isSubmitting}
               onClick={handlePay}
             />
           )}
           <Button
-            content="Order again"
+            content="Đặt lại"
             isPrimary={false}
             disabled={isSubmitting}
             onClick={handleReorder}
           />
           {canChange && !isCancelling && (
             <Button
-              content="Cancel order"
+              content="Hủy đơn"
               isPrimary={false}
               disabled={isSubmitting}
               onClick={() => setIsCancelling(true)}
@@ -182,18 +182,18 @@ function OrderContent({ order, returnedStatus, onChanged }) {
         </div>
         {canPayOnline && (
           <p className={muted}>
-            Please pay within 15 minutes of placing the order, otherwise it will be
-            cancelled automatically.
+            Vui lòng thanh toán trong 15 phút kể từ lúc đặt, quá thời gian này đơn sẽ tự
+            động bị hủy.
           </p>
         )}
 
         {canChange && isCancelling && (
           <form className={cancelBox} onSubmit={handleCancel}>
-            <FormField label="Why are you cancelling? (optional)" name="reason" />
+            <FormField label="Lý do hủy đơn (không bắt buộc)" name="reason" />
             <div className={actions}>
-              <Button content="Confirm cancel" type="submit" disabled={isSubmitting} />
+              <Button content="Xác nhận hủy" type="submit" disabled={isSubmitting} />
               <Button
-                content="Keep order"
+                content="Giữ đơn"
                 isPrimary={false}
                 disabled={isSubmitting}
                 onClick={() => setIsCancelling(false)}

@@ -7,18 +7,23 @@ function Button({
   content,
   isPrimary = true,
   isAccent = false,
+  isGhost = false,
   isFullWidth = false,
+  isSmall = false,
   to,
   href,
   type = "button",
   ...props
 }) {
-  const { btn, primaryBtn, secondaryBtn, accentBtn, fullWidth } = styles;
+  const { btn, primaryBtn, secondaryBtn, accentBtn, ghostBtn, fullWidth, small } =
+    styles;
   const className = classNames(btn, {
     [accentBtn]: isAccent,
-    [primaryBtn]: isPrimary && !isAccent,
-    [secondaryBtn]: !isPrimary && !isAccent,
+    [ghostBtn]: isGhost,
+    [primaryBtn]: isPrimary && !isAccent && !isGhost,
+    [secondaryBtn]: !isPrimary && !isAccent && !isGhost,
     [fullWidth]: isFullWidth,
+    [small]: isSmall,
   });
   if (to) {
     return (

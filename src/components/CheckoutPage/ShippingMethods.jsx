@@ -6,7 +6,7 @@ function ShippingMethods({ options, value, onChange }) {
   const { methods, method: methodRow, methodText, methodFee } = styles;
   return (
     <fieldset className={methods}>
-      <legend>Shipping method</legend>
+      <legend>Cách giao hàng</legend>
       {options.map(({ method, fee, minDays, maxDays, freeFrom }) => (
         <label key={method} className={methodRow}>
           <input
@@ -19,11 +19,11 @@ function ShippingMethods({ options, value, onChange }) {
           <span className={methodText}>
             {SHIPPING_METHODS[method] ?? method}
             <small>
-              {minDays}–{maxDays} days
-              {fee > 0 && freeFrom && ` · Free for orders from ${formatPrice(freeFrom)}`}
+              {minDays}–{maxDays} ngày
+              {fee > 0 && freeFrom && ` · Miễn phí cho đơn từ ${formatPrice(freeFrom)}`}
             </small>
           </span>
-          <span className={methodFee}>{fee > 0 ? formatPrice(fee) : "Free"}</span>
+          <span className={methodFee}>{fee > 0 ? formatPrice(fee) : "Miễn phí"}</span>
         </label>
       ))}
     </fieldset>

@@ -3,15 +3,16 @@
 
 // Thanh thông báo trên cùng
 .topBar {
-  @include flex_box_custom(center, center, 32px);
+  @include flex_box_custom(center, center, 24px);
   padding: 7px 20px;
   font-size: 13px;
   color: $white;
   background-color: $walnut;
 
-  a {
-    font-weight: 600;
-    text-decoration: underline;
+  // Vạch ngăn giữa các cam kết
+  span + span {
+    padding-left: 24px;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
   }
 }
 
@@ -24,7 +25,7 @@
   box-shadow: 0 1px 10px rgba(66, 33, 15, 0.08);
 }
 .mainBarInner {
-  @include flex_box_custom(flex-start, center, 24px);
+  @include flex_box_custom(flex-start, center, 32px);
   box-sizing: border-box;
   max-width: 1290px;
   margin: 0 auto;
@@ -44,6 +45,7 @@
   }
   small {
     display: block;
+    margin-top: 4px;
     font-size: 11px;
     line-height: 16px;
     color: $th_color;
@@ -52,20 +54,25 @@
 .search {
   display: flex;
   flex: 1;
-  max-width: 520px;
+  max-width: 430px;
   height: 44px;
+  margin: 0 auto;
   box-sizing: border-box;
-  border: 1px solid #cdb592;
-  border-radius: 6px;
-  overflow: hidden;
+  padding: 3px;
+  border: 1px solid $hairline;
+  border-radius: 999px;
+  background-color: $field_bg;
+  transition: border-color 200ms, background-color 200ms;
 
   &:focus-within {
-    box-shadow: 0 0 0 3px rgba(158, 43, 28, 0.2);
+    border-color: $brand;
+    background-color: $white;
+    box-shadow: 0 0 0 3px rgba(158, 43, 28, 0.15);
   }
   input {
     flex: 1;
     min-width: 0;
-    padding: 0 20px;
+    padding: 0 8px 0 18px;
     border: none;
     outline: none;
     font-size: 14px;
@@ -74,20 +81,24 @@
   }
   button {
     @include flex_box_custom(center, center, 0px);
-    width: 56px;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     border: none;
-    color: $white;
-    background-color: $brand;
+    border-radius: 50%;
+    color: $heading;
+    background: none;
     cursor: pointer;
 
     &:hover {
-      background-color: $brand_dark;
+      color: $white;
+      background-color: $brand;
     }
   }
 }
 .hotline {
   @include flex_box_custom(flex-start, center, 10px);
-  margin-left: auto;
   color: $brand;
 
   small {
@@ -103,15 +114,25 @@
     white-space: nowrap;
   }
 }
-.iconLink {
-  @include flex_box_custom(center, center, 0px);
-  position: relative;
-  width: 44px;
-  height: 44px;
+// Cột phải: hotline | tài khoản, giỏ hàng
+.userLinks {
+  @include flex_box_custom(flex-start, center, 4px);
   flex-shrink: 0;
-  padding: 0;
+  margin: 0 -10px 0 -8px;
+  padding-left: 16px;
+  border-left: 1px solid $hairline;
+}
+.iconLink {
+  @include flex_box_custom(center, center, 3px);
+  position: relative;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 68px;
+  height: 46px;
+  flex-shrink: 0;
+  padding: 0 6px;
   border: none;
-  border-radius: 50%;
+  border-radius: 8px;
   color: $heading;
   background: none;
   cursor: pointer;
@@ -119,18 +140,23 @@
   &:hover {
     background-color: $gray_bg;
   }
+  small {
+    font-size: 11px;
+    line-height: 14px;
+    color: $th_color;
+  }
 }
 .cartCount {
   @include flex_box_custom(center, center, 0px);
   position: absolute;
-  top: 0;
-  right: -2px;
-  min-width: 20px;
-  height: 20px;
+  top: -3px;
+  left: calc(50% + 5px);
+  min-width: 18px;
+  height: 18px;
   padding: 0 5px;
   box-sizing: border-box;
-  border-radius: 10px;
-  font-size: 11px;
+  border-radius: 9px;
+  font-size: 10px;
   font-weight: 700;
   color: $white;
   background-color: $price_color;
@@ -178,12 +204,13 @@
 
 // Menu danh mục
 .navBar {
-  border-top: 1px solid $border_color;
+  border-top: 1px solid $hairline;
   background-color: $white;
 }
 .navList {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   box-sizing: border-box;
   max-width: 1290px;
   margin: 0 auto;
@@ -192,10 +219,11 @@
 
   a {
     display: block;
-    padding: 13px 12px 10px;
-    border-bottom: 3px solid transparent;
+    padding: 13px clamp(11px, 1.4vw, 20px) 11px;
+    border-bottom: 2px solid transparent;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     white-space: nowrap;
     color: $heading;
 
@@ -211,24 +239,58 @@
   border-color: $accent;
   color: $brand;
 }
+.navList .highlight {
+  color: $brand;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 7px;
+    border-radius: 50%;
+    vertical-align: middle;
+    background-color: $brand;
+  }
+}
 
 @media (max-width: 1000px) {
+  // Đủ chỗ thì menu nằm giữa, không đủ thì vuốt ngang từ mục đầu tiên
   .navList {
     flex-wrap: nowrap;
+    justify-content: flex-start;
     overflow-x: auto;
 
+    li:first-child {
+      margin-left: auto;
+    }
+    li:last-child {
+      margin-right: auto;
+    }
     a {
-      padding-inline: 8px;
+      padding-inline: clamp(6px, 0.9vw, 10px);
       font-size: 14px;
+      letter-spacing: 0;
     }
   }
+  .mainBarInner {
+    gap: 20px;
+  }
   .hotline span,
-  .topBarExtra + .topBarExtra {
+  .iconLink small {
     display: none;
+  }
+  .iconLink {
+    min-width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  .cartCount {
+    top: 2px;
   }
 }
 @media (max-width: 700px) {
-  .topBarExtra,
+  .topBar span + span,
   .hotline,
   .logo small {
     display: none;
@@ -237,6 +299,12 @@
     flex-wrap: wrap;
     gap: 8px 4px;
     padding: 8px 16px;
+  }
+  .userLinks {
+    gap: 0;
+    margin: 0;
+    padding-left: 0;
+    border-left: none;
   }
   .logo {
     margin-right: auto;
@@ -249,6 +317,7 @@
   .search {
     order: 1;
     flex-basis: 100%;
+    max-width: none;
     height: 42px;
   }
   // Nhiều danh mục thì vuốt ngang
@@ -262,5 +331,11 @@
       padding: 11px 12px;
       font-size: 14px;
     }
+  }
+}
+// Điện thoại rất hẹp: thu tên cửa hàng để logo và các nút vẫn chung một hàng
+@media (max-width: 340px) {
+  .logo strong {
+    font-size: 20px;
   }
 }

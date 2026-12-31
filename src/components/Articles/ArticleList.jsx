@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import MoreLabel from "@components/MoreLabel/MoreLabel.jsx";
 import ARTICLES from "./articles.js";
 import styles from "./styles.module.scss";
 
@@ -15,7 +16,7 @@ function ArticleList() {
             <span className={tags}>{tag}</span>
             <h3>{title}</h3>
             <p>{excerpt}</p>
-            <span className={more}>Đọc tiếp →</span>
+            <MoreLabel content="Đọc tiếp" className={more} />
           </span>
         </Link>
       ))}

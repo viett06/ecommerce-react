@@ -22,9 +22,9 @@ function OrderStatusForm({ order, isSubmitting, onSubmit }) {
 
   return (
     <form className={form} onSubmit={handleSubmit}>
-      <h2>Update this order</h2>
+      <h2>Cập nhật đơn hàng</h2>
       <div className={columns}>
-        <FormField label="Order status" name="orderStatus" as="select">
+        <FormField label="Trạng thái đơn" name="orderStatus" as="select">
           {nextStatuses.map((next) => (
             <option key={next} value={next}>
               {ORDER_STATUSES[next]}
@@ -32,7 +32,7 @@ function OrderStatusForm({ order, isSubmitting, onSubmit }) {
           ))}
         </FormField>
         {payment.status === "PENDING" && (
-          <FormField label="Payment status" name="paymentStatus" as="select">
+          <FormField label="Trạng thái thanh toán" name="paymentStatus" as="select">
             {["PENDING", "COMPLETED"].map((value) => (
               <option key={value} value={value}>
                 {PAYMENT_STATUSES[value]}
@@ -41,8 +41,8 @@ function OrderStatusForm({ order, isSubmitting, onSubmit }) {
           </FormField>
         )}
       </div>
-      <FormField label="Note" name="note" hint="The customer can see this" />
-      <Button content="Update order" type="submit" disabled={isSubmitting} />
+      <FormField label="Ghi chú" name="note" hint="Khách hàng xem được ghi chú này" />
+      <Button content="Cập nhật đơn" type="submit" disabled={isSubmitting} />
     </form>
   );
 }

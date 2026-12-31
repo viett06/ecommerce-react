@@ -1,0 +1,21 @@
+@import "@styles/_variables.module.scss";
+
+// Thẻ chứa nhãn này đặt --more-line và --more-shift khi rê chuột, xem mixin link_card
+.label {
+  font-size: 15px;
+  font-weight: 600;
+  color: $brand;
+}
+// Gạch chân chạy từ trái sang phải
+.text {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / var(--more-line, 0%) 1px
+    no-repeat;
+  transition: background-size 300ms ease;
+}
+.arrow {
+  display: inline-block;
+  margin-left: 6px;
+  transform: translateX(var(--more-shift, 0));
+  transition: transform 300ms ease;
+}

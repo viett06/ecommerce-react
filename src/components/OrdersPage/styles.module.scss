@@ -34,6 +34,15 @@
     border-bottom: 1px solid $border_color;
   }
 }
+// Danh sách nằm trong khung có viền thì bỏ đường kẻ đầu và cuối
+.framed .list {
+  margin: -14px 0;
+  border-top: none;
+
+  > li:last-child {
+    border-bottom: none;
+  }
+}
 .row {
   @include flex_box_custom(space-between, baseline, 16px);
   padding: 14px 0;

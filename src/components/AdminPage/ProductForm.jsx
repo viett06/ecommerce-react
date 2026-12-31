@@ -12,7 +12,7 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
 
   const checkImage = (event) => {
     const file = event.target.files[0];
-    const message = file?.size > MAX_IMAGE_SIZE ? "The image must be 5MB or smaller" : "";
+    const message = file?.size > MAX_IMAGE_SIZE ? "Ảnh không được quá 5MB" : "";
     event.target.setCustomValidity(message); // chặn gửi form
     setImageError(message);
   };
@@ -21,7 +21,7 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
     if (!product) {
       const created = await createProduct(formData);
       onSaved();
-      return `Created "${created.name}" (ID ${created.id})`;
+      return `Đã tạo "${created.name}" (ID ${created.id})`;
     }
     // Không chọn ảnh mới thì trình duyệt gửi một file rỗng
     if (formData.get("image").size === 0) formData.delete("image");
@@ -29,20 +29,20 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
     if (Number(formData.get("quantity")) === product.stockQuantity) formData.delete("quantity");
     const updated = await updateProduct(product.id, formData);
     onSaved();
-    return `Saved "${updated.name}"`;
+    return `Đã lưu "${updated.name}"`;
   };
 
   return (
     <AdminForm
-      title={product ? `Edit "${product.name}"` : "New product"}
-      submitLabel={product ? "Save changes" : "Create product"}
+      title={product ? `Sửa "${product.name}"` : "Sản phẩm mới"}
+      submitLabel={product ? "Lưu thay đổi" : "Tạo sản phẩm"}
       onSubmit={handleSubmit}
       onCancel={onCancel}
     >
       {(errors) => (
         <>
           <FormField
-            label="Name"
+            label="Tên"
             name="name"
             defaultValue={product?.name}
             minLength={3}
@@ -52,7 +52,7 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
           />
           <div className={styles.columns}>
             <FormField
-              label="Brand"
+              label="Hãng"
               name="brand"
               defaultValue={product?.brand}
               minLength={2}
@@ -61,7 +61,7 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
               error={errors.brand}
             />
             <FormField
-              label="Category"
+              label="Danh mục"
               // key: danh mục tải xong sau thì select mới chọn được giá trị ban đầu
               key={categories.length}
               name="categoryId"
@@ -70,7 +70,7 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
               required
               error={categoriesError || errors.categoryId}
             >
-              <option value="">Choose a category</option>
+              <option value="">Chọn danh mục</option>
               {categories.map(({ id, name }) => (
                 <option key={id} value={id}>
                   {name}
@@ -78,7 +78,7 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
               ))}
             </FormField>
             <FormField
-              label="Price (₫)"
+              label="Giá (₫)"
               name="price"
               defaultValue={product?.price}
               type="number"
@@ -88,7 +88,7 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
               error={errors.price}
             />
             <FormField
-              label="Quantity"
+              label="Số lượng"
               name="quantity"
               defaultValue={product?.stockQuantity}
               type="number"
@@ -99,7 +99,7 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
             />
           </div>
           <FormField
-            label="Description"
+            label="Mô tả"
             name="description"
             defaultValue={product?.description}
             as="textarea"
@@ -107,14 +107,14 @@ function ProductForm({ product, categories, categoriesError, onSaved, onCancel }
             error={errors.description}
           />
           <FormField
-            label="Image"
+            label="Ảnh"
             name="image"
             type="file"
             accept="image/jpeg,image/png,image/webp"
             required={!product}
             onChange={checkImage}
             error={imageError || errors.image || errors.imageTypeValid}
-            hint={`JPEG, PNG or WebP, up to 5MB${product ? ". Leave empty to keep the current image" : ""}`}
+            hint={`JPEG, PNG hoặc WebP, tối đa 5MB${product ? ". Để trống nếu giữ ảnh cũ" : ""}`}
           />
         </>
       )}

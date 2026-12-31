@@ -7,7 +7,6 @@ import Banner from "@components/Banner/Banner.jsx";
 import Info from "@components/Info/Info.jsx";
 import Message from "@components/Message/Message.jsx";
 import CategoryGrid from "./CategoryGrid.jsx";
-import ContactSection from "./ContactSection.jsx";
 import FaqSection from "./FaqSection.jsx";
 import HoneyPair from "./HoneyPair.jsx";
 import OriginSection from "./OriginSection.jsx";
@@ -70,7 +69,6 @@ function HomePage() {
       >
         <ArticleList />
       </Section>
-      <ContactSection />
     </>
   );
 }

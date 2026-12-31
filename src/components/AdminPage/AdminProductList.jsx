@@ -50,7 +50,7 @@ function AdminProductList({ version, onEdit, onDeleted }) {
     run(async () => {
       try {
         await deleteProduct(product.id);
-        showToast(`Deleted "${product.name}"`);
+        showToast(`Đã xóa "${product.name}"`);
         onDeleted(product);
       } catch (error) {
         showToast(getErrorMessage(error), "error");
@@ -62,19 +62,19 @@ function AdminProductList({ version, onEdit, onDeleted }) {
     <section>
       <form key={keyword} className={productSearch} onSubmit={handleSearch}>
         <FormField
-          label="Name, brand or description"
+          label="Tên, hãng hoặc mô tả"
           type="search"
           name="keyword"
           defaultValue={keyword}
         />
-        <Button content="Search" type="submit" />
+        <Button content="Tìm" type="submit" />
       </form>
 
       {error && (
-        <Message title="Cannot load the products" description={getErrorMessage(error)} />
+        <Message title="Không tải được sản phẩm" description={getErrorMessage(error)} />
       )}
-      {!error && !result && <Message title="Loading products..." />}
-      {!error && result?.content.length === 0 && <Message title="No products found" />}
+      {!error && !result && <Message title="Đang tải sản phẩm..." />}
+      {!error && result?.content.length === 0 && <Message title="Không tìm thấy sản phẩm nào" />}
       {!error && result && (
         <>
           <ul className={productList}>
@@ -88,17 +88,17 @@ function AdminProductList({ version, onEdit, onDeleted }) {
                   </span>
                 </div>
                 <span>{formatPrice(product.price)}</span>
-                <span>{product.stockQuantity ?? 0} in stock</span>
+                <span>Còn {product.stockQuantity ?? 0}</span>
                 <div className={rowActions}>
                   {deletingId === product.id ? (
                     <>
                       <Button
-                        content="Confirm delete"
+                        content="Xác nhận xóa"
                         disabled={isSubmitting}
                         onClick={() => handleDelete(product)}
                       />
                       <Button
-                        content="Keep"
+                        content="Giữ lại"
                         isPrimary={false}
                         disabled={isSubmitting}
                         onClick={() => setDeletingId(null)}
@@ -107,15 +107,15 @@ function AdminProductList({ version, onEdit, onDeleted }) {
                   ) : (
                     <>
                       <Button
-                        content="Edit"
+                        content="Sửa"
                         isPrimary={false}
-                        aria-label={`Edit ${product.name}`}
+                        aria-label={`Sửa ${product.name}`}
                         onClick={() => onEdit(product)}
                       />
                       <Button
-                        content="Delete"
+                        content="Xóa"
                         isPrimary={false}
-                        aria-label={`Delete ${product.name}`}
+                        aria-label={`Xóa ${product.name}`}
                         onClick={() => setDeletingId(product.id)}
                       />
                     </>

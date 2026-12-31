@@ -32,9 +32,10 @@ docker exec -i aodai-db psql -U postgres -d aodai_db < seed/mat-ong.sql
 
 | Muốn đổi | Sửa ở |
 |---|---|
-| Tên cửa hàng, hotline, Zalo, email, địa chỉ | `src/config/site.js` (đang là thông tin mẫu) |
+| Tên cửa hàng, cam kết ở đầu trang, hotline, Zalo, email | `src/config/site.js` (tên đang là mẫu) |
 | Màu sắc, font tiêu đề | `src/assets/styles/_variables.module.scss` |
 | Chữ trên banner | `src/components/Banner/constants.js` |
+| Nhãn trên ảnh sản phẩm ("Quà tặng", "Sắp hết"...) | `src/components/ProductItem/constants.js` |
 | Hai dòng mật, độ cao các vùng, bàn trà, câu hỏi thường gặp | `src/components/HomePage/constants.js` |
 | Bài viết cẩm nang | `src/components/Articles/articles.js` |
 | Phí giao hàng, mức miễn phí | `SHIPPING_*` trong `.env` của backend |
@@ -51,7 +52,7 @@ Danh mục và sản phẩm lấy từ backend. Danh mục tạo trước đứn
 
 Ảnh gốc lấy từ [Unsplash](https://unsplash.com/license), được dùng cho mục đích thương mại, không bắt buộc ghi nguồn. Ảnh phong cảnh dùng trên web, trừ ảnh hoa esparcet, chụp ở Kyrgyzstan.
 
-**Nhãn trên hũ và màu trắng của mật là phần ghép thêm để minh họa. Hãy thay `public/images/products` bằng ảnh chụp sản phẩm thật trước khi bán.**
+**Nhãn trên hũ và màu trắng của mật là phần ghép thêm để minh họa. Hãy thay `public/images/products` bằng ảnh chụp sản phẩm thật trước khi bán.** Banner dùng bản đã tách nền của `mat-trang-500`, `mat-nui-500` và `hop-qua-hai-dong-mat`, nằm ở `src/assets/images/jar-*.webp`, nên phải thay cả ba file này.
 
 | Ảnh | Người chụp (mã ảnh Unsplash) |
 | --- | --- |

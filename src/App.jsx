@@ -13,6 +13,7 @@ import CartPage from "@components/CartPage/CartPage.jsx";
 import CheckoutPage from "@components/CheckoutPage/CheckoutPage.jsx";
 import OrdersPage from "@components/OrdersPage/OrdersPage.jsx";
 import OrderDetail from "@components/OrdersPage/OrderDetail.jsx";
+import AccountLayout from "@components/AccountPage/AccountLayout.jsx";
 import AccountPage from "@components/AccountPage/AccountPage.jsx";
 import AdminOrdersPage from "@components/AdminPage/AdminOrdersPage.jsx";
 import AdminOrderDetail from "@components/AdminPage/AdminOrderDetail.jsx";
@@ -42,9 +43,14 @@ const router = createBrowserRouter([
         children: [
           { path: "/cart", element: <CartPage /> },
           { path: "/checkout", element: <CheckoutPage /> },
-          { path: "/orders", element: <OrdersPage /> },
           { path: "/orders/:orderId", element: <OrderDetail /> },
-          { path: "/account", element: <AccountPage /> },
+          {
+            element: <AccountLayout />,
+            children: [
+              { path: "/account", element: <AccountPage /> },
+              { path: "/orders", element: <OrdersPage /> },
+            ],
+          },
         ],
       },
       {

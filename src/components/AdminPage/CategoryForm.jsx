@@ -8,15 +8,15 @@ function CategoryForm({ onCreated }) {
       Object.fromEntries(formData)
     );
     onCreated();
-    return `Created category "${categoryName}" (ID ${categoryId})`;
+    return `Đã tạo danh mục "${categoryName}" (ID ${categoryId})`;
   };
 
   return (
-    <AdminForm title="New category" submitLabel="Create category" onSubmit={handleSubmit}>
+    <AdminForm title="Danh mục mới" submitLabel="Tạo danh mục" onSubmit={handleSubmit}>
       {(errors) => (
         <>
           <FormField
-            label="Name"
+            label="Tên"
             name="name"
             minLength={2}
             maxLength={100}
@@ -24,7 +24,7 @@ function CategoryForm({ onCreated }) {
             error={errors.name}
           />
           <FormField
-            label="Description"
+            label="Mô tả"
             name="description"
             as="textarea"
             maxLength={500}

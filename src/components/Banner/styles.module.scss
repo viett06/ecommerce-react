@@ -9,15 +9,32 @@
   background-color: $walnut;
   overflow: hidden;
 
-  // Lớp phủ nâu bên trái và dưới đáy để chữ luôn đọc được trên ảnh
-  &::before {
+  &::before,
+  &::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
+  }
+  // Làm mờ ảnh nền sau phần chữ, rõ dần về phía sản phẩm
+  &::before {
+    backdrop-filter: blur(7px);
+    mask-image: linear-gradient(90deg, #000 30%, transparent 58%);
+  }
+  // Lớp phủ nâu bên trái, nhạt dần tới giữa ảnh để chữ luôn đọc được
+  &::after {
     background:
-      linear-gradient(90deg, rgba(43, 24, 16, 0.88), rgba(43, 24, 16, 0.6) 40%, rgba(43, 24, 16, 0.08) 75%),
-      linear-gradient(0deg, rgba(43, 24, 16, 0.5), transparent 30%);
+      linear-gradient(
+        90deg,
+        rgba(43, 24, 16, 0.86),
+        rgba(43, 24, 16, 0.79) 18%,
+        rgba(43, 24, 16, 0.63) 36%,
+        rgba(43, 24, 16, 0.39) 52%,
+        rgba(43, 24, 16, 0.18) 67%,
+        rgba(43, 24, 16, 0.05) 82%,
+        transparent
+      ),
+      linear-gradient(0deg, rgba(43, 24, 16, 0.42), transparent 32%);
   }
 }
 .photo {
@@ -31,9 +48,6 @@
 .activePhoto {
   opacity: 1;
 }
-.still .photo {
-  animation-play-state: paused;
-}
 @keyframes drift {
   from {
     transform: scale(1);
@@ -46,7 +60,6 @@
   position: relative;
   z-index: 2;
   display: grid;
-  align-items: center;
   box-sizing: border-box;
   width: 100%;
   max-width: 1290px;
@@ -56,7 +69,7 @@
 .slide {
   grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(260px, 35vw, 480px);
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 31vw, 430px);
   align-items: center;
   gap: 60px;
   opacity: 0;
@@ -72,13 +85,14 @@
 .eyebrow {
   margin: 0;
   font-weight: 600;
+  letter-spacing: 0.06em;
   color: $honey_light;
 }
 .titles {
   margin: 12px 0 16px;
   font-size: clamp(34px, 4.4vw, 62px);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.04;
   text-wrap: balance;
 }
 .des {
@@ -91,37 +105,27 @@
   flex-wrap: wrap;
   gap: 12px;
 }
-.productImage {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 24px 60px rgba(20, 9, 4, 0.5);
-}
-// Nút dừng và nơi chụp ảnh nền
-.caption {
-  @include flex_box_custom(flex-start, center, 10px);
-  position: absolute;
-  bottom: 14px;
-  left: max(20px, calc(50% - 625px));
-  z-index: 2;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.85);
-}
-.pauseBtn {
-  @include flex_box_custom(center, center, 0px);
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 50%;
-  color: $white;
-  background-color: rgba(43, 24, 16, 0.45);
-  cursor: pointer;
+// Đứng sát đáy banner, chỗ mặt đất của ảnh nền
+.productBox {
+  position: relative;
+  align-self: end;
 
-  &:hover {
-    background-color: $walnut;
+  // Bóng đổ trên mặt đất, lệch trái vì nắng trong ảnh nền chiếu từ bên phải
+  &::before {
+    content: "";
+    position: absolute;
+    right: 2%;
+    bottom: -4%;
+    left: -10%;
+    height: 24%;
+    background: radial-gradient(closest-side, rgba(20, 9, 4, 0.85), rgba(20, 9, 4, 0.5) 50%, transparent);
+  }
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(-10px 14px 18px rgba(20, 9, 4, 0.4));
   }
 }
 
@@ -163,9 +167,15 @@
   }
 }
 
+// Chừa chỗ cho các nút liên hệ tròn ở góc phải, không để chúng che sản phẩm
+@media (max-width: 1430px) {
+  .inner {
+    padding-right: 90px;
+  }
+}
 // Màn hình hẹp: chữ trải rộng hơn trên ảnh nên lớp phủ phải đậm hơn
 @media (max-width: 1000px) {
-  .container::before {
+  .container::after {
     background: linear-gradient(90deg, rgba(43, 24, 16, 0.88), rgba(43, 24, 16, 0.72) 60%, rgba(43, 24, 16, 0.3));
   }
   .slide {
@@ -173,16 +183,19 @@
   }
 }
 @media (max-width: 700px) {
+  // Chữ và sản phẩm xếp dọc: phủ đậm sau chữ, để sáng dần xuống chỗ sản phẩm
   .container::before {
-    background: linear-gradient(0deg, rgba(43, 24, 16, 0.84), rgba(43, 24, 16, 0.76));
+    mask-image: linear-gradient(180deg, #000 45%, transparent 65%);
+  }
+  .container::after {
+    background: linear-gradient(180deg, rgba(43, 24, 16, 0.82) 45%, rgba(43, 24, 16, 0.3));
   }
   .inner {
-    align-items: start;
-    padding: 26px 16px 56px;
+    padding: 26px 16px 40px;
   }
   .slide {
     grid-template-columns: minmax(0, 1fr);
-    align-content: start;
+    grid-template-rows: auto 1fr;
     gap: 24px;
   }
   .titles {
@@ -192,12 +205,9 @@
     margin-bottom: 18px;
     font-size: 16px;
   }
-  .productImage {
-    aspect-ratio: 4 / 3;
-  }
-  .caption {
-    left: 16px;
-    font-size: 12px;
+  .productBox {
+    justify-self: center;
+    width: min(78%, 320px);
   }
   .tabs {
     button {

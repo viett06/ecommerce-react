@@ -26,30 +26,30 @@ function AdminOrdersPage() {
   };
 
   return (
-    <AdminLayout title="Orders">
+    <AdminLayout title="Đơn hàng">
       {/* key: bấm Back thì các ô nhập cũng đổi theo URL */}
       <form key={`${status}|${keyword}`} className={styles.filters} onSubmit={handleSubmit}>
         <FormField
-          label="Order number, username or email"
+          label="Mã đơn, tên đăng nhập hoặc email"
           type="search"
           name="keyword"
           defaultValue={keyword}
         />
         <FormField
-          label="Status"
+          label="Trạng thái"
           as="select"
           name="status"
           defaultValue={status}
           onChange={(event) => event.target.form.requestSubmit()}
         >
-          <option value="">All statuses</option>
+          <option value="">Tất cả trạng thái</option>
           {Object.entries(ORDER_STATUSES).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
             </option>
           ))}
         </FormField>
-        <Button content="Search" type="submit" />
+        <Button content="Tìm" type="submit" />
       </form>
       <OrderList
         key={searchParams.toString()}
@@ -58,7 +58,7 @@ function AdminOrdersPage() {
         status={status}
         keyword={keyword}
         basePath="/admin/orders"
-        empty={<Message title="No orders found" />}
+        empty={<Message title="Không tìm thấy đơn hàng nào" />}
         onPageChange={(nextPage) => {
           const next = new URLSearchParams(searchParams);
           next.set("page", nextPage);

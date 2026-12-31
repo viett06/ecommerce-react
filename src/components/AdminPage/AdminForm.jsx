@@ -30,13 +30,13 @@ function AdminForm({ title, submitLabel, onSubmit, onCancel, children }) {
       )}
       <div className={formActions}>
         <Button
-          content={isSubmitting ? "Please wait..." : submitLabel}
+          content={isSubmitting ? "Đang xử lý..." : submitLabel}
           type="submit"
           disabled={isSubmitting}
         />
         {onCancel && (
           <Button
-            content="Cancel"
+            content="Hủy"
             isPrimary={false}
             disabled={isSubmitting}
             onClick={onCancel}

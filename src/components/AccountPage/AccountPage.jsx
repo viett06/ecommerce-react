@@ -1,81 +1,82 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import { getErrorMessage } from "@/apis/errors.js";
-import { getUser } from "@/apis/userService.js";
 import { useToast } from "@/contexts/ToastContext.js";
-import { formatDate } from "@/utils/format.js";
 import Button from "@components/Button/Button.jsx";
-import MainLayout from "@components/Layout/Layout.jsx";
+import Icon from "@components/Icon/Icon.jsx";
 import Message from "@components/Message/Message.jsx";
-import PageTitle from "@components/PageTitle/PageTitle.jsx";
-import useAuth from "@components/hooks/useAuth.js";
+import AccountPanel from "./AccountPanel.jsx";
+import OrderStats from "./OrderStats.jsx";
 import ProfileForm from "./ProfileForm.jsx";
 import styles from "./styles.module.scss";
 
+const FIELDS = [
+  { icon: "user", label: "Họ và tên", name: "fullName" },
+  { icon: "at", label: "Tên đăng nhập", name: "username" },
+  { icon: "mail", label: "Email", name: "email" },
+  { icon: "phone", label: "Số điện thoại", name: "phoneNumber" },
+  { icon: "pin", label: "Địa chỉ", name: "address" },
+];
+
 function AccountPage() {
-  const { details, actions } = styles;
-  const { user } = useAuth();
-  const [profile, setProfile] = useState(null);
-  const [error, setError] = useState(null);
+  const { details, empty } = styles;
+  const { profile, error, setProfile } = useOutletContext();
   const [isEditing, setIsEditing] = useState(false);
   const showToast = useToast();
 
-  useEffect(() => {
-    let isActive = true;
-    getUser(user.userId)
-      .then((data) => isActive && setProfile(data))
-      .catch((error) => isActive && setError(error));
-    return () => {
-      isActive = false;
-    };
-  }, [user.userId]);
-
   if (error) {
-    return <Message title="Cannot load your account" description={getErrorMessage(error)} />;
+    return (
+      <Message title="Không tải được tài khoản" description={getErrorMessage(error)} />
+    );
   }
-  if (!profile) return <Message title="Loading your account..." />;
+  if (!profile) return <Message title="Đang tải tài khoản..." />;
 
   if (isEditing) {
     return (
-      <MainLayout>
-        <PageTitle>Edit account</PageTitle>
+      <AccountPanel title="Chỉnh sửa thông tin">
         <ProfileForm
           profile={profile}
           onSaved={(data) => {
             setProfile(data);
             setIsEditing(false);
-            showToast("Your account has been updated");
+            showToast("Đã cập nhật thông tin tài khoản");
           }}
           onCancel={() => setIsEditing(false)}
         />
-      </MainLayout>
+      </AccountPanel>
     );
   }
 
-  const fields = [
-    ["Username", profile.username],
-    ["Full name", profile.fullName],
-    ["Email", profile.email],
-    ["Phone number", profile.phoneNumber],
-    ["Address", profile.address],
-    ["Member since", formatDate(profile.createdAt)],
-  ];
   return (
-    <MainLayout>
-      <PageTitle>Account</PageTitle>
+    <AccountPanel
+      title="Thông tin tài khoản"
+      action={
+        <Button
+          content={
+            <>
+              <Icon name="edit" size={16} />
+              Chỉnh sửa
+            </>
+          }
+          isPrimary={false}
+          isSmall
+          onClick={() => setIsEditing(true)}
+        />
+      }
+      footer={<OrderStats />}
+    >
       <dl className={details}>
-        {fields.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value || "Not provided"}</dd>
+        {FIELDS.map(({ icon, label, name }) => (
+          <div key={name}>
+            <dt>
+              <Icon name={icon} size={16} strokeWidth={1.75} />
+              {label}
+            </dt>
+            <dd>{profile[name] || <span className={empty}>Chưa cập nhật</span>}</dd>
           </div>
         ))}
       </dl>
-      <div className={actions}>
-        <Button content="Edit account" onClick={() => setIsEditing(true)} />
-        <Button content="My orders" to="/orders" isPrimary={false} />
-        <Button content="Reset password" to="/forgot-password" isPrimary={false} />
-      </div>
-    </MainLayout>
+    </AccountPanel>
   );
 }
 

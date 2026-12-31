@@ -1,23 +1,23 @@
 // Các giá trị này phải khớp với enum của backend
 const PAYMENT_METHODS = [
-  { value: "COD", label: "Cash on delivery", description: "Pay when you receive the order" },
-  { value: "BANK_TRANSFER", label: "Bank transfer", description: "Scan a VietQR code with your banking app" },
-  { value: "VNPAY", label: "VNPay", description: "You will be redirected to VNPay" },
-  { value: "MOMO", label: "MoMo", description: "You will be redirected to MoMo" },
+  { value: "COD", label: "Thanh toán khi nhận hàng", description: "Trả tiền khi nhận được hàng" },
+  { value: "BANK_TRANSFER", label: "Chuyển khoản ngân hàng", description: "Quét mã VietQR bằng ứng dụng ngân hàng" },
+  { value: "VNPAY", label: "VNPay", description: "Bạn sẽ được chuyển sang trang VNPay" },
+  { value: "MOMO", label: "MoMo", description: "Bạn sẽ được chuyển sang trang MoMo" },
 ];
 
 const SHIPPING_METHODS = {
-  STANDARD: "Standard delivery",
-  EXPRESS: "Express delivery",
+  STANDARD: "Giao tiêu chuẩn",
+  EXPRESS: "Giao nhanh",
 };
 
 const ORDER_STATUSES = {
-  PENDING: "Pending",
-  PROCESSING_FINISH: "Confirmed",
-  SHIPPED: "Shipped",
-  DELIVERED: "Delivered",
-  CANCELLED: "Cancelled",
-  FAIL: "Failed",
+  PENDING: "Chờ xác nhận",
+  PROCESSING_FINISH: "Đã xác nhận",
+  SHIPPED: "Đang giao",
+  DELIVERED: "Đã giao",
+  CANCELLED: "Đã hủy",
+  FAIL: "Thất bại",
 };
 
 // Các bước admin được chuyển tới. Đơn đã giao hoặc đã hủy thì không đổi được nữa
@@ -28,11 +28,11 @@ const NEXT_ORDER_STATUSES = {
 };
 
 const PAYMENT_STATUSES = {
-  PENDING: "Unpaid",
-  COMPLETED: "Paid",
-  FAILED: "Failed",
-  REFUNDED: "Refunded",
-  CANCELED: "Cancelled",
+  PENDING: "Chưa thanh toán",
+  COMPLETED: "Đã thanh toán",
+  FAILED: "Thanh toán lỗi",
+  REFUNDED: "Đã hoàn tiền",
+  CANCELED: "Đã hủy",
 };
 
 // Trả qua cổng thanh toán, phải chuyển khách sang trang khác

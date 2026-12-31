@@ -28,9 +28,9 @@ function OrderList({ fetchOrders, page, status, keyword, basePath, empty, onPage
   }, [fetchOrders, page, status, keyword]);
 
   if (error) {
-    return <Message title="Cannot load the orders" description={getErrorMessage(error)} />;
+    return <Message title="Không tải được đơn hàng" description={getErrorMessage(error)} />;
   }
-  if (!result) return <Message title="Loading orders..." />;
+  if (!result) return <Message title="Đang tải đơn hàng..." />;
   if (result.totalElements === 0) return empty;
 
   return (

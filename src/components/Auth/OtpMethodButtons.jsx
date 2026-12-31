@@ -1,6 +1,6 @@
 import Button from "@components/Button/Button.jsx";
 
-const LABELS = { EMAIL: "Send code by email", SMS: "Send code by SMS" };
+const LABELS = { EMAIL: "Gửi mã qua email", SMS: "Gửi mã qua SMS" };
 
 function OtpMethodButtons({ methods, disabled, onSelect }) {
   return methods.map((method, index) => (

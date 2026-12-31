@@ -1,6 +1,7 @@
 @import "@styles/_mixins.module.scss";
 @import "@styles/_variables.module.scss";
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 1px solid $border_color;
@@ -23,9 +24,6 @@
   img {
     @include cover_image;
     transition: transform 500ms ease;
-  }
-  &:hover img {
-    transform: scale(1.04);
   }
 }
 .body {
@@ -52,48 +50,104 @@
   font-weight: 700;
   color: $price_color;
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-.detailBtn,
 .cartBtn {
-  @include flex_box_custom(center, center, 0px);
-  flex: 1 1 auto;
-  min-height: 40px;
+  @include flex_box_custom(center, center, 8px);
+  width: 100%;
+  min-height: 42px;
+  margin-top: 12px;
   padding: 0 10px;
   box-sizing: border-box;
-  border: 2px solid $brand;
+  border: none;
   border-radius: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
-  color: $brand;
-  background-color: $white;
+  color: $heading;
+  background-color: $cream_bg;
   cursor: pointer;
-}
-.detailBtn {
-  flex-grow: 2;
+  transition: background-color 200ms, color 200ms;
 
-  &:hover {
-    color: $white;
-    background-color: $brand;
-  }
-}
-.cartBtn {
-  border-color: $accent;
-  color: $accent_ink;
-  background-color: $accent;
-
-  &:hover {
-    background-color: $accent_hover;
-  }
   &:disabled {
-    border-color: transparent;
     color: $secondary;
     background-color: #ededed;
     cursor: not-allowed;
+  }
+}
+// Rê chuột vào đâu trên thẻ thì ảnh cũng phóng nhẹ và nút mua đổi màu
+@media (hover: hover) {
+  .card:hover {
+    .boxImg img {
+      transform: scale(1.04);
+    }
+    .cartBtn:enabled {
+      color: $white;
+      background-color: $brand;
+    }
+    .cartBtn:enabled:hover {
+      background-color: $brand_dark;
+    }
+  }
+}
+// Hết hàng: ảnh và giá nhạt đi để khách không nhầm với hàng còn bán
+.soldOut {
+  .boxImg img {
+    opacity: 0.5;
+    filter: grayscale(0.5);
+  }
+  .title,
+  .price1 {
+    color: $secondary;
+  }
+}
+// Nhãn ở góc trái trên của ảnh
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: $white;
+  background-color: $brand;
+  pointer-events: none;
+}
+.mutedBadge {
+  background-color: $sub_color;
+}
+// Dung tích ở góc phải trên, để phân biệt các hũ có ảnh giống nhau
+.sizeBadge {
+  @include flex_box_custom(center, center, 0px);
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 7px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: $heading;
+  background-color: $white;
+  box-shadow: 0 2px 8px rgba(66, 33, 15, 0.16);
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .badge {
+    top: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+  .sizeBadge {
+    top: 8px;
+    right: 8px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 6px;
+    font-size: 11px;
   }
 }

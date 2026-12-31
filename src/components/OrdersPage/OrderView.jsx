@@ -36,24 +36,24 @@ function OrderView({ order, children, sidebar }) {
         </ul>
         <div className={amounts}>
           <div className={row}>
-            <span>Subtotal</span>
+            <span>Tiền hàng</span>
             <span>{formatPrice(order.subtotal)}</span>
           </div>
           <div className={row}>
-            <span>Shipping</span>
+            <span>Phí giao hàng</span>
             <span>
-              {shipment.shippingCost > 0 ? formatPrice(shipment.shippingCost) : "Free"}
+              {shipment.shippingCost > 0 ? formatPrice(shipment.shippingCost) : "Miễn phí"}
             </span>
           </div>
           <div className={row}>
-            <span>Total</span>
+            <span>Tổng cộng</span>
             <strong>{formatPrice(order.totalAmount)}</strong>
           </div>
         </div>
 
         {children}
 
-        <h2 className={subtitle}>Order history</h2>
+        <h2 className={subtitle}>Lịch sử đơn hàng</h2>
         <ol className={timeline}>
           {history.map(({ id, newStatus, notes, createdAt }) => (
             <li key={id}>
@@ -67,13 +67,13 @@ function OrderView({ order, children, sidebar }) {
 
       <aside>
         <dl className={details}>
-          <dt>Status</dt>
+          <dt>Trạng thái</dt>
           <dd>{ORDER_STATUSES[status] ?? status}</dd>
-          <dt>Placed at</dt>
+          <dt>Ngày đặt</dt>
           <dd>{formatDate(order.createdAt)}</dd>
           {customer && (
             <>
-              <dt>Customer</dt>
+              <dt>Khách hàng</dt>
               <dd>
                 {[customer.username, customer.email, customer.phoneNumber]
                   .filter(Boolean)
@@ -81,7 +81,7 @@ function OrderView({ order, children, sidebar }) {
               </dd>
             </>
           )}
-          <dt>Ship to</dt>
+          <dt>Giao đến</dt>
           <dd>
             {/* Đơn cũ đã ghép sẵn tên và số điện thoại vào địa chỉ */}
             {shipment.recipientName && (
@@ -92,39 +92,39 @@ function OrderView({ order, children, sidebar }) {
             )}
             {order.shippingAddress}
           </dd>
-          <dt>Shipping</dt>
+          <dt>Cách giao</dt>
           <dd>{SHIPPING_METHODS[shipment.shippingMethod] ?? shipment.shippingMethod}</dd>
           {tracking && (
             <>
-              <dt>Tracking number</dt>
+              <dt>Mã vận đơn</dt>
               <dd>{tracking}</dd>
             </>
           )}
           {isOnTheWay && shipment.estimatedDelivery && (
             <>
-              <dt>Expected by</dt>
+              <dt>Dự kiến giao</dt>
               <dd>{formatDay(shipment.estimatedDelivery)}</dd>
             </>
           )}
           {shipment.actualDelivery && (
             <>
-              <dt>Delivered on</dt>
+              <dt>Ngày giao</dt>
               <dd>{formatDay(shipment.actualDelivery)}</dd>
             </>
           )}
           {order.billingAddress && (
             <>
-              <dt>Bill to</dt>
+              <dt>Địa chỉ hóa đơn</dt>
               <dd>{order.billingAddress}</dd>
             </>
           )}
           {order.notes && (
             <>
-              <dt>Notes</dt>
+              <dt>Ghi chú</dt>
               <dd>{order.notes}</dd>
             </>
           )}
-          <dt>Payment</dt>
+          <dt>Thanh toán</dt>
           <dd>
             {getPaymentMethodLabel(payment.paymentMethod)} ·{" "}
             {PAYMENT_STATUSES[payment.status] ?? payment.status}

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import classNames from "classnames";
 import fallbackImage from "@images/white-honey.jpg";
+import MoreLabel from "@components/MoreLabel/MoreLabel.jsx";
 import Section from "./Section.jsx";
 import styles from "./styles.module.scss";
 
@@ -39,7 +40,7 @@ function CategoryCard({ group, isLarge = false }) {
       <span className={categoryBody}>
         <h3>{name}</h3>
         {description && <p>{description}</p>}
-        <span className={more}>Khám phá →</span>
+        <MoreLabel content="Khám phá" className={more} />
       </span>
     </Link>
   );

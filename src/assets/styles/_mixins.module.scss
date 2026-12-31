@@ -23,3 +23,62 @@
   height: 100%;
   object-fit: cover;
 }
+// Rê chuột vào, hoặc dùng phím Tab đi tới. Màn hình cảm ứng thì bỏ qua để hiệu ứng không bị kẹt sau khi chạm
+@mixin hovered {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+  &:focus-visible {
+    @content;
+  }
+}
+// Ảnh phóng nhẹ, khung ảnh phải có overflow: hidden để giữ nguyên kích thước
+@mixin zoom_image {
+  img {
+    transition: transform 500ms ease;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @include hovered {
+      img {
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+// Thẻ có ảnh, tiêu đề h3 và dòng "Xem... →" (MoreLabel), cả thẻ là một link
+@mixin link_card {
+  @include zoom_image;
+  position: relative;
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+
+  h3 {
+    transition: color 300ms ease;
+  }
+  @include hovered {
+    --more-line: 100%;
+
+    h3 {
+      color: $brand;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @include hovered {
+      --more-shift: 4px;
+      transform: translateY(-4px);
+
+      // Lấp khoảng hở dưới thẻ, để thẻ không giật lên xuống khi chuột nằm sát mép dưới
+      &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        height: 4px;
+      }
+    }
+  }
+}

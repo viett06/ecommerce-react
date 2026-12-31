@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
+import MoreLabel from "@components/MoreLabel/MoreLabel.jsx";
 import { SERVINGS } from "./constants.js";
 import Section from "./Section.jsx";
 import styles from "./styles.module.scss";
 
 function ServingGuide() {
-  const { servingGrid, serving, more } = styles;
+  const { servingGrid, serving, servingImage, more } = styles;
   return (
     <Section
       id="cach-dung"
@@ -18,10 +19,12 @@ function ServingGuide() {
             to={`/shop?${new URLSearchParams({ keyword })}`}
             className={serving}
           >
-            <img src={image} alt="" loading="lazy" />
+            <span className={servingImage}>
+              <img src={image} alt="" loading="lazy" />
+            </span>
             <h3>{title}</h3>
             <p>{description}</p>
-            <span className={more}>{link} →</span>
+            <MoreLabel content={link} className={more} />
           </Link>
         ))}
       </div>

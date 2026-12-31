@@ -48,14 +48,14 @@ function OrderLoader({ orderId }) {
 
   if (loadError) {
     return (
-      <Message title="Cannot load this order" description={getErrorMessage(loadError)} />
+      <Message title="Không tải được đơn hàng" description={getErrorMessage(loadError)} />
     );
   }
-  if (order === undefined) return <Message title="Loading the order..." />;
+  if (order === undefined) return <Message title="Đang tải đơn hàng..." />;
   if (order === null) {
     return (
-      <Message title="Order not found">
-        <Button content="All orders" to="/admin/orders" />
+      <Message title="Không tìm thấy đơn hàng">
+        <Button content="Tất cả đơn hàng" to="/admin/orders" />
       </Message>
     );
   }
@@ -66,16 +66,16 @@ function OrderLoader({ orderId }) {
     payment.status === "PENDING" && !isOnlinePayment(payment.paymentMethod);
 
   return (
-    <AdminLayout title={`Order ${orderNumber}`}>
+    <AdminLayout title={`Đơn hàng ${orderNumber}`}>
       <OrderView order={order}>
         <div className={styles.orderActions}>
           {errorMessage && <Notice type="error">{errorMessage}</Notice>}
           {canConfirmPayment && (
             <Button
-              content="Mark as paid"
+              content="Đánh dấu đã thanh toán"
               isPrimary={false}
               disabled={isSubmitting}
-              onClick={() => change(() => confirmPayment(payment.id), "Payment confirmed")}
+              onClick={() => change(() => confirmPayment(payment.id), "Đã xác nhận thanh toán")}
             />
           )}
           {NEXT_ORDER_STATUSES[status] && (
@@ -83,12 +83,12 @@ function OrderLoader({ orderId }) {
               shipment={order.shipmentResponse}
               isSubmitting={isSubmitting}
               onSubmit={(shipment) =>
-                change(() => updateShipment(orderId, shipment), "Shipment saved")
+                change(() => updateShipment(orderId, shipment), "Đã lưu thông tin giao hàng")
               }
             />
           )}
           {/* key: đơn sang bước mới thì làm lại form. Nếu không, trình duyệt giữ lựa chọn còn
-              sót lại là "Cancelled" và admin dễ hủy nhầm đơn */}
+              sót lại là "Đã hủy" và admin dễ hủy nhầm đơn */}
           <OrderStatusForm
             key={status}
             order={order}
@@ -96,7 +96,7 @@ function OrderLoader({ orderId }) {
             onSubmit={(changes) =>
               change(
                 () => updateOrderStatus(orderId, changes),
-                `Order is now ${ORDER_STATUSES[changes.orderStatus].toLowerCase()}`
+                `Đơn đã chuyển sang "${ORDER_STATUSES[changes.orderStatus]}"`
               )
             }
           />

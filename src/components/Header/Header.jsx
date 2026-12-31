@@ -6,20 +6,24 @@ import Icon from "@components/Icon/Icon.jsx";
 import AccountMenu from "./AccountMenu.jsx";
 import styles from "./styles.module.scss";
 
+// Danh mục được tô đỏ trên menu
+const HIGHLIGHTED_CATEGORY = "Quà tặng";
+
 function Header({ categories }) {
   const {
     topBar,
-    topBarExtra,
     mainBar,
     mainBarInner,
     logo,
     search,
     hotline,
+    userLinks,
     iconLink,
     cartCount,
     navBar,
     navList,
     activeLink,
+    highlight,
   } = styles;
   const { cart } = useCart();
   const navigate = useNavigate();
@@ -39,11 +43,9 @@ function Header({ categories }) {
   return (
     <>
       <div className={topBar}>
-        <span className={topBarExtra}>{SITE.slogan}</span>
-        <span className={topBarExtra}>Giao hàng tận nơi</span>
-        <span>
-          Tư vấn: <a href={SITE.hotlineUrl}>{SITE.hotline}</a>
-        </span>
+        {SITE.commitments.map((commitment) => (
+          <span key={commitment}>{commitment}</span>
+        ))}
       </div>
 
       <header className={mainBar}>
@@ -66,26 +68,33 @@ function Header({ categories }) {
               defaultValue={keyword}
             />
             <button type="submit" aria-label="Tìm">
-              <Icon name="search" size={20} />
+              <Icon name="search" size={19} />
             </button>
           </form>
 
-          <a href={SITE.hotlineUrl} className={hotline}>
-            <Icon name="phone" />
+          <a
+            href={SITE.hotlineUrl}
+            className={hotline}
+            aria-label={`Hotline ${SITE.hotline}`}
+          >
+            <Icon name="phone" strokeWidth={1.5} />
             <span>
               <small>Hotline</small>
               <strong>{SITE.hotline}</strong>
             </span>
           </a>
-          <AccountMenu />
-          <Link
-            to="/cart"
-            className={iconLink}
-            aria-label={`Giỏ hàng, ${cart.totalQuantity} sản phẩm`}
-          >
-            <Icon name="cart" />
-            <span className={cartCount}>{cart.totalQuantity}</span>
-          </Link>
+          <div className={userLinks}>
+            <AccountMenu />
+            <Link
+              to="/cart"
+              className={iconLink}
+              aria-label={`Giỏ hàng, ${cart.totalQuantity} sản phẩm`}
+            >
+              <Icon name="cart" size={22} strokeWidth={1.5} />
+              <small>Giỏ hàng</small>
+              <span className={cartCount}>{cart.totalQuantity}</span>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -103,7 +112,10 @@ function Header({ categories }) {
             <li key={id}>
               <Link
                 to={`/shop?categoryId=${id}`}
-                className={classNames({ [activeLink]: categoryId === String(id) })}
+                className={classNames({
+                  [activeLink]: categoryId === String(id),
+                  [highlight]: name === HIGHLIGHTED_CATEGORY,
+                })}
               >
                 {name}
               </Link>

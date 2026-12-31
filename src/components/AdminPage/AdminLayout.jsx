@@ -5,15 +5,15 @@ import PageTitle from "@components/PageTitle/PageTitle.jsx";
 import styles from "./styles.module.scss";
 
 const PAGES = [
-  { content: "Orders", href: "/admin/orders" },
-  { content: "Products", href: "/admin/products" },
+  { content: "Đơn hàng", href: "/admin/orders" },
+  { content: "Sản phẩm", href: "/admin/products" },
 ];
 
 function AdminLayout({ title, children }) {
   const { nav, navLink, activeLink } = styles;
   return (
     <MainLayout>
-      <nav className={nav} aria-label="Admin">
+      <nav className={nav} aria-label="Quản trị">
         {PAGES.map(({ content, href }) => (
           <NavLink
             key={href}

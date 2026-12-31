@@ -1,13 +1,15 @@
 import arashanImage from "@images/altyn-arashan.jpg";
+import giftJars from "@images/jar-gift.webp";
+import mountainJar from "@images/jar-mountain.webp";
+import whiteJar from "@images/jar-white.webp";
 import songKulImage from "@images/song-kul.jpg";
 import yurtImage from "@images/yurt.jpg";
 
-// background: ảnh nền chụp ở Kyrgyzstan, place: nơi chụp. product: ảnh đặt bên phải chữ
+// background: ảnh nền chụp ở Kyrgyzstan. product: ảnh sản phẩm đã tách nền, đứng trên ảnh nền
 const SLIDES = [
   {
     background: songKulImage,
-    place: "Hồ Song-Kul, Kyrgyzstan",
-    product: "/images/products/mat-trang-500.jpg",
+    product: whiteJar,
     tab: { title: "Mật ong trắng", description: "Cao nguyên At-Bashy" },
     eyebrow: "Ак бал · At-Bashy, cao 2.000 m",
     title: "Mật ong trắng từ thảo nguyên Kyrgyzstan",
@@ -18,8 +20,7 @@ const SLIDES = [
   },
   {
     background: arashanImage,
-    place: "Thung lũng Altyn-Arashan, Kyrgyzstan",
-    product: "/images/products/mat-nui-500.jpg",
+    product: mountainJar,
     tab: { title: "Mật hoa núi", description: "Sườn núi Thiên Sơn" },
     eyebrow: "Тоо балы · Núi Thiên Sơn",
     title: "Mật hoa núi, đậm màu nắng cao nguyên",
@@ -30,8 +31,7 @@ const SLIDES = [
   },
   {
     background: yurtImage,
-    place: "Lều yurt ở Altyn-Arashan, Kyrgyzstan",
-    product: "/images/products/hop-qua-hai-dong-mat.jpg",
+    product: giftJars,
     tab: { title: "Quà tặng", description: "Hai dòng mật trong một hộp" },
     eyebrow: "Quà từ xứ sở lều yurt",
     title: "Hai hũ mật, trọn vị Kyrgyzstan",

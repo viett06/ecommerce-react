@@ -11,10 +11,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
 }
+// Trang ngắn vẫn cao hết màn hình đầu, cuộn xuống mới thấy footer. 154px là chiều cao phần đầu trang
 .page {
-  flex: 1;
+  box-sizing: border-box;
+  min-height: calc(100vh - 154px);
 }
 .padded {
   padding: 40px 20px 80px;
@@ -23,5 +24,8 @@
 @media (max-width: 700px) {
   .app {
     padding-bottom: 56px;
+  }
+  .page {
+    min-height: calc(100vh - 192px); // ô tìm kiếm xuống hàng nên phần đầu trang cao hơn
   }
 }
